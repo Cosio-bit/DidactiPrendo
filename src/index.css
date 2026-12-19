@@ -3725,7 +3725,7 @@ h1:focus {
 
 .crucigrama-grupo__lista {
   display: grid;
-  gap: 0.15em;
+  gap: 0.1em;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3736,8 +3736,7 @@ h1:focus {
   align-items: baseline;
   gap: 0.4em;
   padding: 0.05em 0.25em;
-  border: 3px solid transparent;
-  border-radius: var(--radio);
+  border-radius: 0.3em;
   font-weight: 600;
   cursor: pointer;
 }
@@ -3749,9 +3748,10 @@ h1:focus {
   text-align: right;
 }
 
+/* La elegida: con fondo y una barra a la izquierda del color del crucigrama (no solo el color). */
 .crucigrama-pista--elegida {
-  border-color: var(--tipo-crucigrama);
   background: color-mix(in srgb, var(--tipo-crucigrama) 22%, transparent);
+  box-shadow: inset 0.25em 0 0 var(--tipo-crucigrama);
 }
 
 /* Ya revelada: tachada y tenue (no solo el color, por el daltonismo). */

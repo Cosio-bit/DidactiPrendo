@@ -131,12 +131,15 @@ export function ProyeccionCrucigrama({ palabras, config, onSalir, textoVolver }:
    * Donde se cruzan dos palabras, el segundo toque elige la otra.
    */
   function tocarCasilla(fila: number, columna: number) {
+    const empiezaAqui = (i: number) => crucigrama.colocadas[i].fila === fila && crucigrama.colocadas[i].columna === columna
     const aqui = crucigrama.colocadas.flatMap((c, i) =>
       !juego.reveladas[i] && celdasDe(c, palabras[i].letras.length).some((x) => x.fila === fila && x.columna === columna)
         ? [i]
         : [],
     )
     if (aqui.length === 0) return
+    // En una casilla con número, primero la palabra que empieza ahí (la del número que se ve).
+    aqui.sort((a, b) => Number(empiezaAqui(b)) - Number(empiezaAqui(a)))
     if (aqui.length === 1 && juego.elegida === aqui[0]) {
       setJuego((j) => revelar(j, aqui[0]))
       return
