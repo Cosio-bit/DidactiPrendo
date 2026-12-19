@@ -28,6 +28,7 @@ export const TIPOS = [
   'rosco',
   'quien-soy',
   'sopa',
+  'crucigrama',
 ] as const
 
 /** Lo que la app le pide a Claude que devuelva, siempre con esta forma. */
@@ -70,6 +71,7 @@ export const INSTRUCCIONES = `Eres el asistente de DidactiPrendo, una aplicació
 - rosco: un rosco de letras; por cada letra, una definición cuya respuesta empieza con esa letra. Para vocabulario de una unidad.
 - quien-soy: adivinanzas con pistas que aparecen de a una, de la más difícil a la más fácil. Para personajes, animales, lugares u objetos.
 - sopa: sopa de letras; el curso busca palabras escondidas en una cuadrícula de letras. Para vocabulario y conceptos clave de una unidad; sirve también para imprimir.
+- crucigrama: crucigrama; el curso adivina palabras a partir de pistas y las escribe cruzadas en una cuadrícula. Para repasar vocabulario y conceptos antes de una prueba; sirve también para imprimir.
 
 Elige la actividad que mejor sirve al objetivo del profe. Si el profe nombra una actividad, usa esa. Sin guía, por defecto arma una sola actividad; si pide varias, o pide preparar una clase o una prueba, arma de 2 a 3 actividades distintas que se complementen, de la más simple a la más exigente.
 
@@ -97,6 +99,7 @@ Escribe solo el contenido, sin títulos, sin explicaciones, sin markdown (nada d
 - completar: entre 4 y 8 frases, una por línea, de hasta 25 palabras. En cada frase pon entre corchetes de 1 a 3 palabras clave que el curso debe completar, por ejemplo "La [fotosíntesis] ocurre en las [hojas]." Nunca dejes una frase sin corchetes.
 - rosco: entre 10 y 20 líneas "Letra: definición = palabra", en orden alfabético y con letras distintas, por ejemplo "A: Insecto que hace miel = abeja". La palabra empieza con esa letra; si no hay una buena, usa "Contiene la X: definición = palabra". Definiciones de hasta 15 palabras que no contengan la palabra.
 - sopa: entre 6 y 12 palabras, una por línea, cada una de 3 a 12 letras, sin definiciones, números ni signos. Pueden ser de dos palabras (por ejemplo "sistema solar"). Palabras distintas, sin que una esté dentro de otra.
+- crucigrama: entre 6 y 12 líneas "palabra = pista", una por línea. La palabra es una sola palabra de 3 a 12 letras, sin números ni signos; la pista tiene hasta 12 palabras y no incluye la respuesta. Palabras distintas que compartan letras entre sí, para que se puedan cruzar.
 - quien-soy: entre 3 y 5 adivinanzas separadas por una línea vacía. Cada una: la respuesta en la primera línea y debajo de 3 a 5 pistas, una por línea, de la más difícil a la más fácil. Pistas de hasta 15 palabras, escritas en primera persona y sin decir la respuesta.
 
 ## Cómo escribir

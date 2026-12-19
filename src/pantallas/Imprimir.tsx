@@ -2,9 +2,11 @@ import { useId, useState } from 'react'
 import { esListaDePreguntas, letrasParaTarjetas } from '../blocks/preguntas/logica.ts'
 import { PreguntasEnPapel, Tarjetas } from '../blocks/preguntas/Impresion.tsx'
 import { comoPreguntas, esListaDeAfirmaciones, LETRAS_VF } from '../blocks/preguntas/verdaderoFalso.ts'
+import { CrucigramaEnPapel } from '../blocks/crucigrama/Impresion.tsx'
+import { armarCrucigrama, esListaDePalabrasCrucigrama, leerConfigCrucigrama, semillaCrucigrama } from '../blocks/crucigrama/logica.ts'
 import { SopaEnPapel } from '../blocks/sopa/Impresion.tsx'
 import { armarSopa, esListaDePalabras, leerConfigSopa, semillaInicial } from '../blocks/sopa/logica.ts'
-import type { PalabraSopa, Pregunta } from '../parser/tipos.ts'
+import type { PalabraCrucigrama, PalabraSopa, Pregunta } from '../parser/tipos.ts'
 import type { Block } from '../storage/modelo.ts'
 import { textos } from '../i18n/es-CL.ts'
 import { irA } from '../navegacion.ts'
@@ -39,6 +41,9 @@ export function Imprimir({ id }: { id: string }) {
 
   const b = bloque.valor
   if (b?.type === 'sopa' && esListaDePalabras(b.items) && b.items.length >= 2) return <ImprimirSopa bloque={b} palabras={b.items} />
+  if (b?.type === 'crucigrama' && esListaDePalabrasCrucigrama(b.items) && b.items.length >= 2) {
+    return <ImprimirCrucigrama bloque={b} palabras={b.items} />
+  }
   const datos = b ? imprimible(b) : null
   if (!b || !datos) {
     return (
@@ -126,6 +131,34 @@ function ImprimirSopa({ bloque: b, palabras }: { bloque: Block; palabras: Palabr
       </div>
       <div className="hojas">
         <SopaEnPapel titulo={nombreVisible(b)} palabras={palabras} sopa={sopa} dificultad={dificultad} />
+      </div>
+    </section>
+  )
+}
+
+/** El crucigrama: la misma cuadrícula que se proyecta (al abrirla), con su pauta. */
+function ImprimirCrucigrama({ bloque: b, palabras }: { bloque: Block; palabras: PalabraCrucigrama[] }) {
+  const { dificultad } = leerConfigCrucigrama(b.config)
+  const crucigrama = armarCrucigrama(
+    palabras.map((p) => p.letras),
+    semillaCrucigrama(palabras),
+  )
+  return (
+    <section className="imprimir">
+      <div className="imprimir__opciones no-imprimir">
+        <div className="editor__cabecera">
+          <h1 tabIndex={-1}>{t.titulo}</h1>
+          <div className="editor__acciones">
+            <Boton variante="navegacion" onClick={() => irA({ pantalla: 'editor', id: b.id })}>{t.volver}</Boton>
+            <Boton variante="principal" onClick={() => window.print()}>
+              {t.imprimir}
+            </Boton>
+          </div>
+        </div>
+        <p className="nota">{t.explicacionCrucigrama}</p>
+      </div>
+      <div className="hojas">
+        <CrucigramaEnPapel titulo={nombreVisible(b)} palabras={palabras} crucigrama={crucigrama} dificultad={dificultad} />
       </div>
     </section>
   )

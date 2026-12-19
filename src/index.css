@@ -119,6 +119,7 @@
   --tipo-rosco: #3a56c5;
   --tipo-quien-soy: #9a6a3a;
   --tipo-sopa: #5f7f1a;
+  --tipo-crucigrama: #9b2242;
   --icono-tipo-opacidad: 0.35;
 
   font-family: var(--f-texto);
@@ -163,6 +164,7 @@
   --tipo-rosco: #8fa6ff;
   --tipo-quien-soy: #e0a66a;
   --tipo-sopa: #c5e86c;
+  --tipo-crucigrama: #ff8fa8;
   --icono-tipo-opacidad: 0.5;
   --cuadricula: transparent;
   --cuadricula-proyeccion: transparent;
@@ -3640,4 +3642,220 @@ h1:focus {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+}
+
+/* ---------- Crucigrama: la cuadrícula a la izquierda, las pistas a la derecha ---------- */
+.proyeccion-crucigrama {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.crucigrama {
+  display: block;
+  /* Lo más grande que quepa a lo alto y a lo ancho, con la forma del crucigrama. */
+  width: min(52vw, calc((100vh - 48px - var(--alto-herramientas, 0px)) * var(--crucigrama-proporcion)));
+  aspect-ratio: var(--crucigrama-proporcion);
+  height: auto;
+  max-height: calc(100vh - 48px - var(--alto-herramientas, 0px));
+  font-family: var(--f-titulo);
+  user-select: none;
+}
+
+.crucigrama__casilla {
+  cursor: pointer;
+}
+
+.crucigrama__cuadro {
+  fill: var(--superficie);
+  stroke: var(--texto-color);
+  stroke-width: 0.05;
+}
+
+/* Las casillas de la pista elegida: rellenas con el color del crucigrama. */
+.crucigrama__cuadro--elegido {
+  fill: var(--tipo-crucigrama);
+  fill-opacity: 0.4;
+}
+
+.crucigrama__numero {
+  fill: var(--texto-suave);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.crucigrama__letra {
+  fill: var(--texto-color);
+  font-weight: 800;
+  pointer-events: none;
+}
+
+/* En fácil, la primera letra está a la vista, más tenue que las reveladas. */
+.crucigrama__letra--ayuda {
+  fill: var(--texto-suave);
+  font-weight: 700;
+}
+
+.proyeccion-crucigrama__panel {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: var(--espacio-2);
+}
+
+.proyeccion-crucigrama__pistas {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  column-gap: 0.8em;
+  align-content: start;
+  line-height: 1.2;
+}
+
+.crucigrama-grupo {
+  min-width: 0;
+}
+
+.crucigrama-grupo__titulo {
+  margin: 0 0 0.2em;
+  font-size: 0.85em;
+  color: var(--texto-suave);
+}
+
+.crucigrama-grupo__lista {
+  display: grid;
+  gap: 0.15em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crucigrama-pista {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.1em 0.3em;
+  border: 3px solid transparent;
+  border-radius: var(--radio, 8px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.crucigrama-pista:focus-visible {
+  outline: 3px solid var(--texto-color);
+  outline-offset: 1px;
+}
+
+.crucigrama-pista__numero {
+  flex: none;
+  min-width: 1.4em;
+  font-weight: 800;
+  text-align: right;
+}
+
+.crucigrama-pista--elegida {
+  border-color: var(--tipo-crucigrama);
+  background: color-mix(in srgb, var(--tipo-crucigrama) 22%, transparent);
+}
+
+/* Ya revelada: tachada y tenue (no solo el color, por el daltonismo). */
+.crucigrama-pista--revelada {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.crucigrama-pista--revelada .crucigrama-pista__texto {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.08em;
+}
+
+.proyeccion-crucigrama__destacada {
+  /* Alto fijo: cambiar de pista no mueve nada; la letra se achica si la pista es larga. */
+  height: 132px;
+  margin: 0;
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.proyeccion-crucigrama__cual {
+  display: block;
+  font-size: 0.65em;
+  color: var(--texto-suave);
+}
+
+/* Pantalla vertical o muy angosta: el crucigrama arriba, las pistas abajo. */
+@media (max-aspect-ratio: 1/1) {
+  .proyeccion-crucigrama {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .crucigrama {
+    width: min(92vw, calc((50vh - var(--alto-herramientas, 0px) / 2) * var(--crucigrama-proporcion)));
+  }
+
+  .proyeccion-crucigrama__panel {
+    width: 100%;
+  }
+}
+
+/* El crucigrama en papel: casillas parejas con su número en la esquina. */
+.hoja__crucigrama {
+  --crucigrama-celda: min(10mm, calc(160mm / var(--crucigrama-tamano)));
+  margin: 6mm auto 0;
+  border-collapse: collapse;
+  font-family: var(--f-titulo);
+}
+
+.hoja__crucigrama td {
+  position: relative;
+  width: var(--crucigrama-celda);
+  height: var(--crucigrama-celda);
+  padding: 0;
+  text-align: center;
+  font-size: calc(var(--crucigrama-celda) * 0.55);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hoja__crucigrama-casilla {
+  border: 1.5px solid #333333;
+}
+
+.hoja__crucigrama-numero {
+  position: absolute;
+  top: 0.4mm;
+  left: 0.7mm;
+  font-size: calc(var(--crucigrama-celda) * 0.27);
+  font-weight: 600;
+}
+
+.hoja__pistas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70mm, 1fr));
+  gap: 4mm 8mm;
+  margin-top: 6mm;
+  font-size: 12.5pt;
+}
+
+.hoja__pistas-titulo {
+  margin: 0 0 2mm;
+  font-size: 14pt;
+}
+
+.hoja__pistas-lista {
+  display: grid;
+  gap: 1.5mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }

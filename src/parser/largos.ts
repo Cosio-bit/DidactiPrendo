@@ -17,6 +17,7 @@ const LARGO_MAXIMO = {
   definicionRosco: 160,
   palabra: 30,
   pista: 120,
+  pistaCrucigrama: 90,
 }
 
 /** Los textos de la lectura que son demasiado largos para leerse bien desde el fondo de la sala. */
@@ -59,5 +60,7 @@ export function textosLargos(lectura: Lectura): string[] {
     case 'sopa':
       // El lector ya deja fuera las palabras que no caben en la cuadrícula.
       return []
+    case 'crucigrama':
+      return lectura.elementos.flatMap((p) => largo(p.pista, LARGO_MAXIMO.pistaCrucigrama))
   }
 }

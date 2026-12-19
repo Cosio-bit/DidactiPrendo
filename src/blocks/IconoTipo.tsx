@@ -139,6 +139,16 @@ const DIBUJOS: Record<TipoLectura, { relleno: ReactNode; trazo: ReactNode }> = {
       </>
     ),
   },
+  // Dos palabras que se cruzan: una fila y una columna de casillas.
+  crucigrama: {
+    relleno: <path d="M2 9.5h10v-5h5v5h5v5h-5v5h-5v-5H2z" />,
+    trazo: (
+      <>
+        <path d="M2 9.5h10v-5h5v5h5v5h-5v5h-5v-5H2z" />
+        <path d="M7 9.5v5M12 9.5v5M17 9.5v5M12 9.5h5M12 14.5h5" strokeWidth="1" />
+      </>
+    ),
+  },
 }
 
 /** El dibujo del tipo de actividad, en su color; decorativo, porque el nombre del tipo ya está escrito al lado. */

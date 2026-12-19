@@ -11,6 +11,7 @@ export type TipoLectura =
   | 'rosco'
   | 'quien-soy'
   | 'sopa'
+  | 'crucigrama'
 
 export interface Alternativa {
   texto: string
@@ -72,6 +73,15 @@ export interface PalabraSopa {
   letras: string
 }
 
+/** Una palabra del crucigrama con su pista. */
+export interface PalabraCrucigrama {
+  /** Tal como la escribió el profe ("Sistema solar"). */
+  palabra: string
+  pista: string
+  /** En mayúsculas, sin tildes ni espacios ("SISTEMASOLAR"); la Ñ sigue siendo Ñ. */
+  letras: string
+}
+
 export type CodigoAdvertencia =
   | 'sin-elementos'
   | 'sin-preguntas'
@@ -108,6 +118,8 @@ export type CodigoAdvertencia =
   | 'palabras-cortas'
   | 'palabras-largas'
   | 'demasiadas-palabras'
+  | 'sin-cruce'
+  | 'pista-con-respuesta'
 
 export interface Advertencia {
   codigo: CodigoAdvertencia
@@ -136,3 +148,4 @@ export type Lectura =
   | (LecturaBase & { tipo: 'rosco'; elementos: Definicion[] })
   | (LecturaBase & { tipo: 'quien-soy'; elementos: Adivinanza[] })
   | (LecturaBase & { tipo: 'sopa'; elementos: PalabraSopa[] })
+  | (LecturaBase & { tipo: 'crucigrama'; elementos: PalabraCrucigrama[] })

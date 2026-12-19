@@ -9,6 +9,7 @@ import { leerParejas, pareceListaDeNombres, parecenDefiniciones } from './pareja
 import { leerRosco } from './rosco.ts'
 import { leerPreguntas } from './preguntas.ts'
 import { leerQuienSoy } from './quienSoy.ts'
+import { leerCrucigrama } from './crucigrama.ts'
 import { leerSopa } from './sopa.ts'
 import { leerTarjetas } from './tarjetas.ts'
 import type { Lectura, TipoLectura } from './tipos.ts'
@@ -63,7 +64,7 @@ function leer(texto: string, tipo?: TipoLectura): Lectura {
       // Con definiciones largas, unir cada concepto con su definición se lee mejor que un memorice.
       return parecenDefiniciones(parejas.elementos) ? 'terminos-pareados' : 'parejas'
     }
-    // Ordenar, Tarjetas y Sopa de letras nunca se sugieren: se ven igual que una lista para la ruleta o que las parejas.
+    // Ordenar, Tarjetas, Sopa de letras y Crucigrama nunca se sugieren: se ven igual que una lista para la ruleta o que las parejas.
     return 'ruleta'
   }
 
@@ -110,6 +111,10 @@ function leer(texto: string, tipo?: TipoLectura): Lectura {
     case 'sopa': {
       const { elementos, advertencias } = leerSopa(lineas, hayTexto)
       return { ...base, tipo: 'sopa', elementos, advertencias }
+    }
+    case 'crucigrama': {
+      const { elementos, advertencias } = leerCrucigrama(lineas, hayTexto)
+      return { ...base, tipo: 'crucigrama', elementos, advertencias }
     }
   }
 }

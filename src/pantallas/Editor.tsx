@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { esTipoConTexto, sePuedeImprimir, sePuedeProyectar, usaTemporizador } from '../blocks/catalogo.ts'
 import { leerConfigCompletar } from '../blocks/completar/logica.ts'
+import { DIFICULTADES_CRUCIGRAMA, leerConfigCrucigrama, type DificultadCrucigrama } from '../blocks/crucigrama/logica.ts'
 import { leerConfigPreguntas, OPCIONES_DE_TIEMPO } from '../blocks/preguntas/logica.ts'
 import { leerConfigRuleta } from '../blocks/ruleta/logica.ts'
 import { DIFICULTADES, leerConfigSopa, type Dificultad } from '../blocks/sopa/logica.ts'
@@ -147,6 +148,7 @@ export function Editor({ id }: { id: string }) {
   const configTarjetas = leerConfigTarjetas(actual.config)
   const configCompletar = leerConfigCompletar(actual.config)
   const configSopa = leerConfigSopa(actual.config)
+  const configCrucigrama = leerConfigCrucigrama(actual.config)
   const proyectable = sePuedeProyectar(lectura.tipo, lectura.elementos)
 
   const hayTexto = actual.texto.trim() !== ''
@@ -257,6 +259,26 @@ export function Editor({ id }: { id: string }) {
               {DIFICULTADES.map((d) => (
                 <option key={d} value={d}>
                   {textos.sopa.dificultades[d]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </fieldset>
+      )}
+
+      {lectura.tipo === 'crucigrama' && (
+        <fieldset className="opciones">
+          <legend className="solo-lector">{textos.crucigrama.opciones}</legend>
+          <label className="opcion">
+            {textos.crucigrama.dificultad}
+            <select
+              className="campo__entrada opcion__lista"
+              value={configCrucigrama.dificultad}
+              onChange={(evento) => cambiarOpcion({ dificultad: evento.target.value as DificultadCrucigrama })}
+            >
+              {DIFICULTADES_CRUCIGRAMA.map((d) => (
+                <option key={d} value={d}>
+                  {textos.crucigrama.dificultades[d]}
                 </option>
               ))}
             </select>

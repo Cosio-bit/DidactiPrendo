@@ -18,6 +18,8 @@ import { ProyeccionPreguntas } from '../blocks/preguntas/ProyeccionPreguntas.tsx
 import { comoPreguntas, esListaDeAfirmaciones } from '../blocks/preguntas/verdaderoFalso.ts'
 import { esListaDeAdivinanzas } from '../blocks/quien-soy/logica.ts'
 import { ProyeccionQuienSoy } from '../blocks/quien-soy/ProyeccionQuienSoy.tsx'
+import { esListaDePalabrasCrucigrama, leerConfigCrucigrama } from '../blocks/crucigrama/logica.ts'
+import { ProyeccionCrucigrama } from '../blocks/crucigrama/ProyeccionCrucigrama.tsx'
 import { esListaDePalabras, leerConfigSopa } from '../blocks/sopa/logica.ts'
 import { ProyeccionSopa } from '../blocks/sopa/ProyeccionSopa.tsx'
 import { leerConfigTarjetas } from '../blocks/tarjetas/logica.ts'
@@ -118,6 +120,8 @@ function mensajeSiNoSePuede(b: Block): string | undefined {
       return esListaDeAdivinanzas(b.items) && sePuedeProyectar('quien-soy', b.items) ? undefined : t.sinAdivinanzas
     case 'sopa':
       return esListaDePalabras(b.items) && sePuedeProyectar('sopa', b.items) ? undefined : t.sinPalabrasSopa
+    case 'crucigrama':
+      return esListaDePalabrasCrucigrama(b.items) && sePuedeProyectar('crucigrama', b.items) ? undefined : t.sinPalabrasCrucigrama
     default:
       return t.tipoNoDisponible
   }
@@ -267,6 +271,18 @@ function Actividad({ bloque: b }: { bloque: Block }) {
         key={b.id}
         palabras={b.items}
         config={leerConfigSopa(b.config)}
+        onSalir={() => salir(id)}
+        textoVolver={textoVolver(id)}
+      />
+    )
+  }
+
+  if (b.type === 'crucigrama' && esListaDePalabrasCrucigrama(b.items)) {
+    return (
+      <ProyeccionCrucigrama
+        key={b.id}
+        palabras={b.items}
+        config={leerConfigCrucigrama(b.config)}
         onSalir={() => salir(id)}
         textoVolver={textoVolver(id)}
       />

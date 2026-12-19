@@ -13,6 +13,7 @@ type TipoConTexto =
   | 'rosco'
   | 'quien-soy'
   | 'sopa'
+  | 'crucigrama'
 
 /** "a", "a y b", "a, b y c" */
 function enumerar(cosas: string[]): string {
@@ -79,6 +80,7 @@ export const textos = {
       rosco: 'Una definición por cada letra',
       'quien-soy': 'Pistas de a una para adivinar',
       sopa: 'Palabras escondidas para encontrar',
+      crucigrama: 'Palabras cruzadas a partir de pistas',
     } satisfies Record<TipoConTexto, string>,
     iaTitulo: '¿No tienes el texto listo?',
     iaAyuda: 'Sube tu guía o cuéntale a la IA qué quieres repasar. Ella te propone juegos y los llena por ti.',
@@ -237,6 +239,7 @@ export const textos = {
     rosco: 'Rosco de letras',
     'quien-soy': '¿Quién soy?',
     sopa: 'Sopa de letras',
+    crucigrama: 'Crucigrama',
     marcador: 'Marcador',
     temporizador: 'Temporizador',
   },
@@ -273,6 +276,8 @@ export const textos = {
       'quien-soy':
         "Bernardo O'Higgins\nNací en Chillán.\nFui Director Supremo de Chile.\nMi padre fue virrey del Perú.\n\nGabriela Mistral\nFui profesora en el norte y en el sur.\nGané el Premio Nobel de Literatura.",
       sopa: 'fotosíntesis\nclorofila\nraíz\ntallo\nsemilla\nhoja',
+      crucigrama:
+        'clorofila = Pigmento verde de las plantas\nraíz = Absorbe el agua del suelo\ntallo = Sostiene a la planta\nhoja = Donde ocurre la fotosíntesis',
     },
     comoEscribir: {
       ruleta: 'Un elemento por línea: nombres del curso, temas, preguntas para conversar.',
@@ -289,6 +294,8 @@ export const textos = {
       'quien-soy':
         'La respuesta en la primera línea y debajo las pistas, de la más difícil a la más fácil. Deja una línea vacía entre una adivinanza y otra.',
       sopa: 'Una palabra por línea. En la sopa van en mayúsculas, sin tildes y sin espacios, escondidas entre otras letras.',
+      crucigrama:
+        'Una palabra por línea con su pista: la palabra, un signo = y la pista. La app cruza las palabras sola.',
     },
     listo: 'Listo',
     proyectar: 'Proyectar',
@@ -318,6 +325,14 @@ export const textos = {
       dificil: 'Difícil: también al revés',
     },
   },
+  crucigrama: {
+    opciones: 'Opciones del crucigrama',
+    dificultad: 'Dificultad',
+    dificultades: {
+      normal: 'Normal: casillas vacías',
+      facil: 'Fácil: con la primera letra de cada palabra',
+    },
+  },
   imprimir: {
     titulo: 'Imprimir',
     volver: 'Volver a la actividad',
@@ -343,6 +358,13 @@ export const textos = {
       facil: 'Encuentra las palabras de la lista. Están escritas hacia el lado o hacia abajo.',
       media: 'Encuentra las palabras de la lista. Están escritas hacia el lado, hacia abajo o en diagonal.',
       dificil: 'Encuentra las palabras de la lista. Pueden estar en cualquier dirección, también al revés.',
+    },
+    explicacionCrucigrama:
+      'El mismo crucigrama que se proyecta, para resolver en papel. La pauta con las respuestas sale en una hoja aparte.',
+    instruccionCrucigrama: {
+      normal: 'Lee cada pista y escribe la palabra en las casillas que empiezan con su número, una letra por casilla.',
+      facil:
+        'Lee cada pista y escribe la palabra en las casillas que empiezan con su número. La primera letra de cada palabra ya está escrita.',
     },
     sinMarcar: '(sin respuesta marcada)',
   },
@@ -490,6 +512,20 @@ export const textos = {
     palabraLista: 'encontrada',
     teclasSopa: 'Toca la primera y la última letra · Espacio: mostrar una palabra · 1 a 9: mostrar esa palabra · ←: deshacer · Esc: volver',
     sinPalabrasSopa: 'Esta actividad no tiene palabras para la sopa. Sal y revisa el texto.',
+    crucigramaDe: (filas: number, columnas: number) => `Crucigrama de ${filas} filas y ${columnas} columnas`,
+    horizontales: 'Horizontales',
+    verticales: 'Verticales',
+    pistaCrucigrama: (numero: number, direccion: 'horizontal' | 'vertical') => `${numero} ${direccion}`,
+    letras: (n: number) => `${n} ${n === 1 ? 'letra' : 'letras'}`,
+    palabrasReveladas: (n: number, total: number) => `${n} de ${total} ${total === 1 ? 'palabra' : 'palabras'}`,
+    eligePista: 'Toquen una pista para leerla en grande. Tóquenla otra vez para ver la palabra.',
+    revelarPalabra: 'Mostrar la palabra',
+    siguientePista: 'Siguiente pista',
+    mostrarTodoCrucigrama: 'Mostrar todo el crucigrama',
+    crucigramaTerminado: '¡Crucigrama completo!',
+    otroCrucigrama: 'Jugar con otro orden',
+    teclasCrucigrama: 'Espacio: elegir la siguiente pista y mostrar su palabra · ←: deshacer · Esc: volver',
+    sinPalabrasCrucigrama: 'Esta actividad no tiene palabras con pista. Sal y revisa el texto.',
   },
   /** Marcador por equipos y temporizador: acompañan a cualquier actividad proyectada. */
   herramientas: {
@@ -549,6 +585,7 @@ export const textos = {
         rosco: ['letra', 'letras'],
         'quien-soy': ['adivinanza', 'adivinanzas'],
         sopa: ['palabra', 'palabras'],
+        crucigrama: ['palabra', 'palabras'],
       }[tipo]
       return `${n} ${n === 1 ? singular : plural}`
     },
@@ -699,6 +736,30 @@ export const textos = {
         : `${citar(palabras)} tienen más de ${maximo} letras y no caben en la sopa. Acórtalas o divídelas en dos.`,
     demasiadasPalabras: (cantidad: number, maximo: number) =>
       `Hay ${cantidad} palabras. La sopa se lee bien en la sala con ${maximo} como máximo.`,
+    lineasSinPista: (lineas: string[]) =>
+      lineas.length === 1
+        ? `No usamos esta línea porque no tiene pista: ${citar(lineas)}. Escribe la palabra, un signo = y la pista, por ejemplo: raíz = Absorbe el agua del suelo.`
+        : `No usamos estas líneas porque no tienen pista: ${citar(lineas)}. Escribe la palabra, un signo = y la pista, por ejemplo: raíz = Absorbe el agua del suelo.`,
+    sinPalabrasCrucigrama:
+      'No encontramos palabras con pista. Escribe una por línea: la palabra, un signo = y la pista. Por ejemplo: raíz = Absorbe el agua del suelo.',
+    crucigramaCortas: (palabras: string[], minimo: number) =>
+      palabras.length === 1
+        ? `No pusimos ${citar(palabras)} en el crucigrama porque tiene menos de ${minimo} letras.`
+        : `No pusimos ${citar(palabras)} en el crucigrama porque tienen menos de ${minimo} letras.`,
+    crucigramaLargas: (palabras: string[], maximo: number) =>
+      palabras.length === 1
+        ? `${citar(palabras)} tiene más de ${maximo} letras y no cabe en el crucigrama. Acórtala.`
+        : `${citar(palabras)} tienen más de ${maximo} letras y no caben en el crucigrama. Acórtalas.`,
+    sinCruce: (palabras: string[]) =>
+      palabras.length === 1
+        ? `${citar(palabras)} no tiene ninguna letra en común con las demás palabras, así que queda aparte, sin cruzarse.`
+        : `${citar(palabras)} no tienen ninguna letra en común con las demás palabras, así que quedan aparte, sin cruzarse.`,
+    pistaConRespuesta: (palabras: string[]) =>
+      palabras.length === 1
+        ? `La pista de ${citar(palabras)} dice la respuesta. Si puedes, cámbiala.`
+        : `Las pistas de ${citar(palabras)} dicen la respuesta. Si puedes, cámbialas.`,
+    demasiadasPalabrasCrucigrama: (cantidad: number, maximo: number) =>
+      `Hay ${cantidad} palabras. El crucigrama se lee bien en la sala con ${maximo} como máximo.`,
     preguntasRepetidas: (numeros: number[]) =>
       `${preguntasN(numeros, 'aparece', 'aparecen')} más de una vez. No las borramos, por si es a propósito.`,
   },

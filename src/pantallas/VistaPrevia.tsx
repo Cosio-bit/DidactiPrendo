@@ -160,6 +160,16 @@ function Elementos({ lectura }: { lectura: Lectura }) {
           ))}
         </ol>
       )
+    case 'crucigrama':
+      return (
+        <ol className="vista-previa__lista">
+          {lectura.elementos.map((p, i) => (
+            <li key={i}>
+              {p.pista} <strong className="etiqueta-correcta vista-previa__letras">→ {p.letras}</strong>
+            </li>
+          ))}
+        </ol>
+      )
   }
 }
 
