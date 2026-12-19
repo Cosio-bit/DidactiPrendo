@@ -269,7 +269,8 @@ export function ProyeccionSopa({ palabras, config, onSalir, textoVolver }: Props
         </p>
 
         {terminado ? (
-          <div className="proyeccion-sopa__controles">
+          // Con su propia clave: el foco no queda en "Volver a empezar" y un Enter no borra lo jugado.
+          <div key="cierre" className="proyeccion-sopa__controles">
             <Boton variante="navegacion" onClick={deshacerUna}>{t.deshacerPaso}</Boton>
             <Boton variante="herramienta" onClick={() => empezar(false)}>{t.volverAEmpezar}</Boton>
             <Boton variante="principal" className="proyeccion-sopa__ancho" onClick={() => empezar(true)}>
@@ -278,7 +279,7 @@ export function ProyeccionSopa({ palabras, config, onSalir, textoVolver }: Props
           </div>
         ) : (
           // Siempre los mismos botones: así la lista nunca cambia de tamaño.
-          <div className="proyeccion-sopa__controles">
+          <div key="juego" className="proyeccion-sopa__controles">
             <Boton variante="navegacion" onClick={deshacerUna} disabled={juego.historial.length === 0}>
               {t.deshacerPaso}
             </Boton>
