@@ -34,6 +34,11 @@ function preguntasN(numeros: number[], singular: string, plural: string): string
     : `Las preguntas ${enumerar(numeros.map(String))} ${plural}`
 }
 
+// Páginas de información: el correo de contacto y la fecha se cambian aquí, una sola vez.
+// BORRADOR: el equipo debe poner el correo real y revisar los textos antes de publicar.
+const CONTACTO = '[correo de contacto]'
+const FECHA_INFORMACION = '19 de diciembre de 2026'
+
 export const textos = {
   app: {
     nombre: 'DidactiPrendo',
@@ -122,7 +127,7 @@ export const textos = {
     esperando: 'Armando tu actividad… Puede tardar hasta un minuto.',
     esperandoGuia: 'Leyendo tu guía y armando actividades… Puede tardar hasta un minuto.',
     privacidad:
-      'Tu pedido y tu guía o material se envían a Claude, la IA de Anthropic, para armar las actividades. No se guardan. No incluyas nombres de estudiantes.',
+      'Tu pedido y tu guía o material se envían a Claude, la IA de Anthropic, para armar las actividades. DidactiPrendo no los guarda y Anthropic los borra dentro de 30 días. No incluyas nombres de estudiantes.',
     entendido: 'Esto entendí de tu guía',
     revisa: 'La IA puede equivocarse: revisa el contenido antes de proyectar.',
     propuestas: (n: number) => (n === 1 ? 'La IA te propone esta actividad' : `La IA te propone ${n} actividades`),
@@ -647,5 +652,245 @@ export const textos = {
       `${citar(respuestas)} ${respuestas.length === 1 ? 'tiene' : 'tienen'} más de ${maximo} pistas. En la sala se leen bien ${maximo} como máximo.`,
     preguntasRepetidas: (numeros: number[]) =>
       `${preguntasN(numeros, 'aparece', 'aparecen')} más de una vez. No las borramos, por si es a propósito.`,
+  },
+  /** Páginas de información del pie (borrador para que el equipo lo revise antes de publicar). */
+  informacion: {
+    pie: {
+      versionPrueba:
+        'DidactiPrendo está en versión de prueba y es gratis. Crear con IA pide un código porque, por ahora, solo lo usan los profes invitados al piloto.',
+      navegacion: 'Información sobre DidactiPrendo',
+      enlaces: {
+        'quienes-somos': 'Quiénes somos',
+        planes: 'Planes',
+        privacidad: 'Privacidad',
+        terminos: 'Términos de uso',
+      },
+    },
+    actualizado: (fecha: string) => `Última actualización: ${fecha}`,
+    paginas: {
+      'quienes-somos': {
+        titulo: 'Quiénes somos',
+        introduccion:
+          'DidactiPrendo nació para que cualquier profe, se lleve bien o no con la tecnología, convierta sus listas y preguntas en actividades para proyectar en pocos minutos.',
+        actualizado: FECHA_INFORMACION,
+        secciones: [
+          {
+            titulo: 'El equipo',
+            parrafos: [
+              'Somos TechCrayonLab, un equipo de cuatro estudiantes de la Universidad de Santiago de Chile. DidactiPrendo es nuestro proyecto en el curso Dirección y Gestión de Empresas.',
+            ],
+            lista: [
+              'Matías Silva, tecnología',
+              'Andrea Cosio, área comercial',
+              'Jordan González, producto y finanzas',
+              'Maximiliano Ojeda, marketing',
+            ],
+          },
+          {
+            titulo: 'Versión de prueba',
+            parrafos: [
+              'Estamos probando DidactiPrendo con profes de 5° a 8° básico. Por eso todo es gratis y Crear con IA funciona con un código de invitación.',
+              'Lo que nos cuentan los profes nos ayuda a decidir qué mejorar primero.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Cómo lo hacemos',
+            parrafos: [
+              'DidactiPrendo funciona sin internet una vez abierto, guarda tus actividades en tu computador y está pensado para leerse desde el fondo de la sala.',
+              'La aplicación no trae contenido: tú pones el tuyo.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Contacto',
+            parrafos: [`¿Tienes una consulta o quieres probarla en tu colegio? Escríbenos a ${CONTACTO}.`],
+            lista: [],
+          },
+        ],
+      },
+      privacidad: {
+        titulo: 'Privacidad',
+        introduccion:
+          'DidactiPrendo está hecho para que tus actividades queden en tu computador. Aquí te contamos qué datos se usan, dónde quedan y qué puedes hacer con ellos.',
+        actualizado: FECHA_INFORMACION,
+        secciones: [
+          {
+            titulo: 'Quién es responsable',
+            parrafos: [
+              `DidactiPrendo es un proyecto de TechCrayonLab, un equipo de estudiantes de la Universidad de Santiago de Chile. Para cualquier consulta sobre tus datos, escríbenos a ${CONTACTO}.`,
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Qué se guarda y dónde',
+            parrafos: [
+              'No hay cuentas de usuario ni un servidor donde guardemos tus actividades.',
+              'Tus actividades, los equipos del marcador y tus ajustes se guardan solo en el navegador de tu computador. Nosotros no podemos verlos.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Cuando usas Crear con IA',
+            parrafos: [
+              'Es la única parte de DidactiPrendo que envía información por internet. Tu pedido y la guía o el material que subes se envían a Claude, la inteligencia artificial de la empresa Anthropic, para armar las actividades.',
+              'Nosotros no guardamos ese pedido ni esa guía. Según su política, Anthropic los borra de sus sistemas dentro de 30 días, salvo que deba conservarlos para cumplir la ley o sus normas de uso.',
+              'Por eso te pedimos no incluir nombres ni datos de tus estudiantes en lo que envías.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Cuando compartes una actividad',
+            parrafos: [
+              'El enlace para compartir lleva la actividad completa dentro y no pasa por servidores de DidactiPrendo. Quien tenga el enlace puede abrirla, así que revisa que no tenga nombres de estudiantes antes de enviarlo.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Datos de tus estudiantes',
+            parrafos: [
+              'DidactiPrendo no pide ni necesita datos de estudiantes. Si sorteas los nombres de tu curso con la ruleta, esa lista queda solo en tu computador.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Datos técnicos de la visita',
+            parrafos: [
+              'La página está alojada en Vercel, un servicio externo que puede registrar datos técnicos de cada visita, como la dirección IP, para que la página funcione y sea segura. No usamos publicidad ni herramientas que sigan lo que haces en la página.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Cómo borrar tus datos',
+            parrafos: [
+              'Puedes borrar cada actividad desde Mis actividades. Para borrar todo de una vez, borra los datos de este sitio en la configuración de tu navegador.',
+              'Si quieres conservar una copia, descarga antes tus actividades desde Mis actividades.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Tus derechos',
+            parrafos: [
+              'La Ley 19.628, sobre protección de la vida privada, te permite pedir información sobre tus datos personales y que se corrijan o eliminen. Como no guardamos tus datos en servidores propios, casi siempre puedes hacerlo tú desde tu navegador. Igual puedes escribirnos.',
+              'La nueva Ley 21.719 de protección de datos personales empieza a regir el 15 de octubre de 2027. Revisaremos esta política antes de esa fecha.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Cambios a esta política',
+            parrafos: [
+              'Si cambiamos cómo usamos los datos, por ejemplo al agregar cuentas de usuario, actualizaremos esta página antes de hacerlo.',
+            ],
+            lista: [],
+          },
+        ],
+      },
+      terminos: {
+        titulo: 'Términos de uso',
+        introduccion: 'Al usar DidactiPrendo aceptas estas condiciones. Son pocas y las escribimos simples.',
+        actualizado: FECHA_INFORMACION,
+        secciones: [
+          {
+            titulo: 'Qué es DidactiPrendo',
+            parrafos: [
+              'Una herramienta para crear actividades con tu propio contenido y proyectarlas en la sala. Está en versión de prueba: es gratis y puede cambiar o tener fallas.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Tu contenido',
+            parrafos: [
+              'Lo que escribes o subes es tuyo, y tú respondes por él. Usa material que tengas derecho a usar, como tus guías o textos de libre uso.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Crear con IA',
+            parrafos: [
+              'La inteligencia artificial puede equivocarse. Revisa cada actividad antes de proyectarla.',
+              'En esta etapa, Crear con IA es solo para profes invitados. No publiques el código que te entregamos.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Datos de estudiantes',
+            parrafos: [
+              'No ingreses nombres ni datos personales de estudiantes en Crear con IA ni en actividades que vayas a compartir.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Uso adecuado',
+            parrafos: [
+              'No uses DidactiPrendo para crear contenido ofensivo, que dañe a otras personas o que no sea apropiado para la sala de clases.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Disponibilidad',
+            parrafos: [
+              'Hacemos lo posible para que la página funcione, pero en esta etapa no garantizamos que esté siempre disponible. Como tus actividades quedan en tu computador, te recomendamos descargar una copia de vez en cuando.',
+            ],
+            lista: [],
+          },
+          {
+            titulo: 'Cambios',
+            parrafos: ['Podemos cambiar estos términos. Si el cambio es importante, lo avisaremos en la página.'],
+            lista: [],
+          },
+          {
+            titulo: 'Contacto',
+            parrafos: [`Escríbenos a ${CONTACTO}.`],
+            lista: [],
+          },
+        ],
+      },
+    },
+    planes: {
+      titulo: 'Planes',
+      introduccion:
+        'Durante la versión de prueba, todo DidactiPrendo es gratis. Estos son los planes que pensamos ofrecer cuando la lancemos.',
+      aviso: 'Precios de referencia, en pesos chilenos. Todavía no se puede pagar.',
+      planes: [
+        {
+          nombre: 'Gratis',
+          precio: '$0',
+          periodo: 'siempre',
+          incluye: ['Hasta 5 actividades al mes', 'Con marca de agua', 'Sin tarjeta de crédito'],
+        },
+        {
+          nombre: 'Profe Premium',
+          precio: '$3.990',
+          periodo: 'al mes',
+          incluye: [
+            'Actividades ilimitadas',
+            'Todos los tipos de actividad',
+            'Sin marca de agua',
+            'Descarga en PDF',
+            'O $39.900 al año: 2 meses gratis',
+          ],
+        },
+        {
+          nombre: 'Plan Colegio',
+          precio: '$36.000',
+          periodo: 'al año por profe',
+          incluye: [
+            'Premium para los profes del colegio',
+            'Panel para el jefe de UTP',
+            'Banco de actividades compartido',
+            'Capacitación inicial',
+            'Desde 10 profes ($360.000 al año)',
+          ],
+        },
+      ],
+      colegios: {
+        titulo: 'Para colegios',
+        parrafos: [
+          'El Plan Colegio podría financiarse con recursos de la Subvención Escolar Preferencial (SEP), dentro del Plan de Mejoramiento Educativo (PME).',
+          'El panel del jefe de UTP mostrará cómo usa DidactiPrendo el colegio, sin pedir datos de estudiantes.',
+          `Si quieres un piloto en tu colegio, escríbenos a ${CONTACTO}.`,
+        ],
+      },
+    },
   },
 } as const

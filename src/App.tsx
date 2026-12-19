@@ -8,8 +8,10 @@ import { MisActividades } from './pantallas/MisActividades.tsx'
 import { Imprimir } from './pantallas/Imprimir.tsx'
 import { Proyectar } from './pantallas/Proyectar.tsx'
 import { Recibir } from './pantallas/Recibir.tsx'
+import { Informacion } from './pantallas/Informacion.tsx'
 import { BarraGuardado } from './ui/BarraGuardado.tsx'
 import { Boton } from './ui/Boton.tsx'
+import { PieInformacion } from './ui/PieInformacion.tsx'
 import { useTema } from './ui/tema.ts'
 import { useSoltarArchivos } from './ui/useSoltarArchivos.ts'
 import { cargarMaterial } from './pantallas/cargarMaterial.ts'
@@ -68,6 +70,9 @@ function App() {
         {ruta.pantalla === 'editor' && <Editor key={ruta.id} id={ruta.id} />}
         {ruta.pantalla === 'imprimir' && <Imprimir key={ruta.id} id={ruta.id} />}
         {ruta.pantalla === 'recibir' && <Recibir key={ruta.datos} datos={ruta.datos} />}
+        {ruta.pantalla === 'informacion' && <Informacion pagina={ruta.pagina} />}
+        {/* Solo en el inicio y en las mismas páginas de información, para no cargar el editor ni la impresión. */}
+        {(ruta.pantalla === 'inicio' || ruta.pantalla === 'informacion') && <PieInformacion />}
       </main>
 
       <BarraGuardado />

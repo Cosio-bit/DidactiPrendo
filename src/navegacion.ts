@@ -1,5 +1,13 @@
 import { useSyncExternalStore } from 'react'
 
+/** Páginas de información del pie: privacidad, términos, quiénes somos y planes. */
+export const PAGINAS_INFORMACION = ['quienes-somos', 'planes', 'privacidad', 'terminos'] as const
+export type PaginaInformacion = (typeof PAGINAS_INFORMACION)[number]
+
+function esPaginaInformacion(valor: string): valor is PaginaInformacion {
+  return (PAGINAS_INFORMACION as readonly string[]).includes(valor)
+}
+
 // Rutas en el "#" para que el botón Atrás del navegador funcione sin servidor.
 export type Ruta =
   | { pantalla: 'inicio' }
@@ -10,11 +18,13 @@ export type Ruta =
   | { pantalla: 'imprimir'; id: string }
   /** Actividad compartida por enlace: viene completa en `datos` (nunca pasa por un servidor). */
   | { pantalla: 'recibir'; datos: string }
+  | { pantalla: 'informacion'; pagina: PaginaInformacion }
 
 export function leerRuta(hash: string): Ruta {
   const partes = hash.replace(/^#\/?/, '').split('/')
   if (partes[0] === 'actividades') return { pantalla: 'mis-actividades' }
   if (partes[0] === 'crear-con-ia') return { pantalla: 'crear-con-ia' }
+  if (esPaginaInformacion(partes[0])) return { pantalla: 'informacion', pagina: partes[0] }
   if (partes[0] === 'actividad' && partes[1]) {
     return { pantalla: 'editor', id: decodeURIComponent(partes[1]) }
   }
@@ -46,6 +56,8 @@ export function hashDe(ruta: Ruta): string {
       return `#/imprimir/${encodeURIComponent(ruta.id)}`
     case 'recibir':
       return `#/recibir/${ruta.datos}`
+    case 'informacion':
+      return `#/${ruta.pagina}`
   }
 }
 

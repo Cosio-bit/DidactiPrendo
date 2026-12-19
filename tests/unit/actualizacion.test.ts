@@ -10,7 +10,7 @@ function preparar(pantalla: Ruta['pantalla']) {
 }
 
 describe('actualización de la app', () => {
-  it.each(['inicio', 'mis-actividades'] as const)('en %s se aplica al tiro', (pantalla) => {
+  it.each(['inicio', 'mis-actividades', 'informacion'] as const)('en %s se aplica al tiro', (pantalla) => {
     const { aplicar, actualizador } = preparar(pantalla)
     actualizador.hayVersionNueva()
     expect(aplicar).toHaveBeenCalledOnce()

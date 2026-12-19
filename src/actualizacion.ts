@@ -1,7 +1,7 @@
 import type { Ruta } from './navegacion.ts'
 
 /** Pantallas donde recargar no interrumpe nada: no se está escribiendo ni proyectando. */
-const PANTALLAS_SEGURAS = new Set<Ruta['pantalla']>(['inicio', 'mis-actividades'])
+const PANTALLAS_SEGURAS = new Set<Ruta['pantalla']>(['inicio', 'mis-actividades', 'informacion'])
 
 /**
  * Decide cuándo aplicar una versión nueva de la app.
