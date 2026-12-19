@@ -475,6 +475,7 @@ export const textos = {
     teclasQuienSoy: 'Espacio: otra pista, revelar y avanzar · ←: anterior · Esc: volver',
     sinAdivinanzas: 'Esta actividad no tiene adivinanzas con pistas. Sal y revisa el texto.',
     sopaDe: (n: number) => `Sopa de letras de ${n} por ${n}`,
+    letraDeSopa: (letra: string, fila: number, columna: number) => `${letra}, fila ${fila}, columna ${columna}`,
     palabrasEncontradas: (n: number, total: number) => `${n} de ${total} ${total === 1 ? 'palabra' : 'palabras'}`,
     palabrasParaBuscar: 'Palabras para buscar',
     palabraEncontrada: (palabra: string) => `¡Encontraron «${palabra}»!`,

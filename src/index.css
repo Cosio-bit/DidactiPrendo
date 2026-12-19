@@ -2068,6 +2068,10 @@ h1:focus {
 }
 
 /* La lista de la ruleta en dos columnas, para que se vea entera sin desplazarse tanto. */
+.vista-previa__letras {
+  white-space: nowrap;
+}
+
 .vista-previa__lista--columnas {
   columns: 2;
   column-gap: 2.2em;

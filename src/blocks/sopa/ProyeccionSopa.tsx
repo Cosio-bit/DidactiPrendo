@@ -62,7 +62,7 @@ const Cuadricula = memo(function Cuadricula({ sopa, encontradas, elegida, borrad
     <svg
       className="sopa"
       viewBox={`-0.1 -0.1 ${tamano + 0.2} ${tamano + 0.2}`}
-      role="img"
+      role="group"
       aria-label={t.sopaDe(tamano)}
       onPointerDown={(e: PointerEvent<SVGSVGElement>) => {
         const celda = celdaEn(e.clientX, e.clientY)
@@ -76,9 +76,13 @@ const Cuadricula = memo(function Cuadricula({ sopa, encontradas, elegida, borrad
     >
       <rect className="sopa__fondo" x="0" y="0" width={tamano} height={tamano} rx="0.2" />
       {filas.map((fila, f) =>
-        fila.map((_, c) => (
+        fila.map((letra, c) => (
           <rect
             key={`${f}-${c}`}
+            // Con el mouse o el dedo se toca la letra; con el teclado, la sopa se juega con Espacio y los números.
+            role="button"
+            aria-label={t.letraDeSopa(letra, f + 1, c + 1)}
+            aria-pressed={mismaCelda(elegida, { fila: f, columna: c })}
             className={mismaCelda(elegida, { fila: f, columna: c }) ? 'sopa__celda sopa__celda--elegida' : 'sopa__celda'}
             data-fila={f}
             data-columna={c}

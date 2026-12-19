@@ -150,12 +150,12 @@ function Elementos({ lectura }: { lectura: Lectura }) {
       )
     case 'sopa':
       return (
-        <ol className="vista-previa__lista vista-previa__lista--columnas">
+        <ol className="vista-previa__lista">
           {lectura.elementos.map((p, i) => (
             <li key={i}>
               {p.texto}
               {/* Si en la sopa va distinto (sin tildes ni espacios), se muestra cómo. */}
-              {p.letras !== p.texto.toLocaleUpperCase('es-CL') && <span className="etiqueta"> → {p.letras}</span>}
+              {p.letras !== p.texto.toLocaleUpperCase('es-CL') && <span className="etiqueta vista-previa__letras"> → {p.letras}</span>}
             </li>
           ))}
         </ol>

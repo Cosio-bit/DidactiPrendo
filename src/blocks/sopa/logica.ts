@@ -132,14 +132,18 @@ function ubicarTodas(palabras: string[], tamano: number, direcciones: readonly D
   const orden = palabras.map((_, i) => i).sort((a, b) => palabras[b].length - palabras[a].length)
   for (const i of orden) {
     const letras = palabras[i]
-    const opciones: [number, number, Direccion][] = []
-    for (let f = 0; f < tamano; f++) {
-      for (let c = 0; c < tamano; c++) {
-        for (const d of direcciones) if (cabe(filas, letras, f, c, d)) opciones.push([f, c, d])
-      }
-    }
-    if (opciones.length === 0) return null
-    const [f, c, d] = opciones[elegir(opciones.length)]
+    // Primero la dirección y después el lugar: así las direcciones salen parejas,
+    // aunque en una cuadrícula justa quepan menos palabras en diagonal que derechas.
+    const porDireccion = direcciones
+      .map((d) => {
+        const lugares: [number, number][] = []
+        for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (cabe(filas, letras, f, c, d)) lugares.push([f, c])
+        return { d, lugares }
+      })
+      .filter((x) => x.lugares.length > 0)
+    if (porDireccion.length === 0) return null
+    const { d, lugares } = porDireccion[elegir(porDireccion.length)]
+    const [f, c] = lugares[elegir(lugares.length)]
     colocar(filas, letras, f, c, d)
     ubicaciones[i] = {
       desde: { fila: f, columna: c },
@@ -173,7 +177,7 @@ export function tamanoInicial(palabras: string[], dificultad: Dificultad): numbe
   const largo = Math.max(0, ...palabras.map((p) => p.length))
   const letras = palabras.reduce((suma, p) => suma + p.length, 0)
   // En fácil hay solo dos direcciones: necesita más espacio para que todo quepa.
-  const aire = dificultad === 'facil' ? 2.4 : 1.9
+  const aire = dificultad === 'facil' ? 2.6 : 2.2
   return Math.min(TAMANO_MAXIMO, Math.max(TAMANO_MINIMO, largo, Math.ceil(Math.sqrt(letras * aire))))
 }
 
