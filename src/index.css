@@ -3434,8 +3434,8 @@ h1:focus {
 
 .sopa {
   display: block;
-  width: min(calc(100vh - 48px - var(--alto-herramientas, 0px)), 60vw);
-  height: min(calc(100vh - 48px - var(--alto-herramientas, 0px)), 60vw);
+  width: min(calc(100vh - 48px - var(--alto-herramientas, 0px)), 55vw);
+  height: min(calc(100vh - 48px - var(--alto-herramientas, 0px)), 55vw);
   font-family: var(--f-titulo);
   font-weight: 800;
   /* Arrastrar el dedo marca la palabra; no mueve la página. */
@@ -3570,7 +3570,7 @@ h1:focus {
 
 .proyeccion-sopa__controles .boton {
   min-height: 64px;
-  font-size: 26px;
+  font-size: 22px;
 }
 
 .proyeccion-sopa__ancho {
