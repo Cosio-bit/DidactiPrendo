@@ -3515,7 +3515,9 @@ h1:focus {
   margin: 0;
   padding: 0;
   list-style: none;
-  columns: 2;
+  /* Dos columnas del ancho de su palabra más larga: si no caben, la letra se achica (nunca se montan). */
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
   column-gap: 1em;
   line-height: 1.25;
   align-content: center;
@@ -3525,7 +3527,6 @@ h1:focus {
   display: flex;
   align-items: baseline;
   gap: 0.35em;
-  break-inside: avoid;
   padding: 0.05em 0;
   font-weight: 800;
 }
