@@ -35,8 +35,8 @@ function preguntasN(numeros: number[], singular: string, plural: string): string
 }
 
 // Páginas de información: el correo de contacto y la fecha se cambian aquí, una sola vez.
-// BORRADOR: el equipo debe poner el correo real y revisar los textos antes de publicar.
-const CONTACTO = '[correo de contacto]'
+// BORRADOR: el correo es provisorio (la cuenta aún no existe) y el equipo debe revisar los textos antes de publicar.
+const CONTACTO = 'techcrayonlab@gmail.com'
 const FECHA_INFORMACION = '19 de diciembre de 2026'
 
 export const textos = {
