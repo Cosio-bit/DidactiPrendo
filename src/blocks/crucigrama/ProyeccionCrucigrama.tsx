@@ -126,7 +126,10 @@ export function ProyeccionCrucigrama({ palabras, config, onSalir, textoVolver }:
     setJuego((j) => (j.elegida === i ? revelar(j, i) : elegir(j, i)))
   }
 
-  /** Tocar una casilla elige su palabra; si ahí se cruzan dos, el segundo toque elige la otra. */
+  /**
+   * Tocar una casilla elige su palabra y tocarla otra vez la revela.
+   * Donde se cruzan dos palabras, el segundo toque elige la otra.
+   */
   function tocarCasilla(fila: number, columna: number) {
     const aqui = crucigrama.colocadas.flatMap((c, i) =>
       !juego.reveladas[i] && celdasDe(c, palabras[i].letras.length).some((x) => x.fila === fila && x.columna === columna)
@@ -134,6 +137,10 @@ export function ProyeccionCrucigrama({ palabras, config, onSalir, textoVolver }:
         : [],
     )
     if (aqui.length === 0) return
+    if (aqui.length === 1 && juego.elegida === aqui[0]) {
+      setJuego((j) => revelar(j, aqui[0]))
+      return
+    }
     const actual = juego.elegida === null ? -1 : aqui.indexOf(juego.elegida)
     setJuego((j) => elegir(j, aqui[(actual + 1) % aqui.length]))
   }
@@ -197,25 +204,23 @@ export function ProyeccionCrucigrama({ palabras, config, onSalir, textoVolver }:
               <ul className="crucigrama-grupo__lista">
                 {g.indices.map((i) => {
                   const revelada = juego.reveladas[i]
+                  // Lista de consulta, con letra que se achica para que quepan todas; se juega tocando
+                  // las casillas (o la pista misma) y con Espacio, y la pista elegida se lee en grande abajo.
                   return (
-                    <li key={i}>
-                      <button
-                        type="button"
-                        className={[
-                          'crucigrama-pista',
-                          revelada ? 'crucigrama-pista--revelada' : '',
-                          elegida === i ? 'crucigrama-pista--elegida' : '',
-                        ].join(' ')}
-                        aria-pressed={elegida === i}
-                        disabled={revelada}
-                        onClick={() => tocarPista(i)}
-                      >
-                        <span className="crucigrama-pista__numero">{crucigrama.colocadas[i].numero}</span>
-                        <span className="crucigrama-pista__texto">
-                          {palabras[i].pista}
-                          {revelada && <span className="solo-lector"> ({palabras[i].palabra})</span>}
-                        </span>
-                      </button>
+                    <li
+                      key={i}
+                      className={[
+                        'crucigrama-pista',
+                        revelada ? 'crucigrama-pista--revelada' : '',
+                        elegida === i ? 'crucigrama-pista--elegida' : '',
+                      ].join(' ')}
+                      onClick={revelada ? undefined : () => tocarPista(i)}
+                    >
+                      <span className="crucigrama-pista__numero">{crucigrama.colocadas[i].numero}</span>
+                      <span className="crucigrama-pista__texto">
+                        {palabras[i].pista}
+                        {revelada && <span className="solo-lector"> ({palabras[i].palabra})</span>}
+                      </span>
                     </li>
                   )
                 })}

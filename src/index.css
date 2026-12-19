@@ -3653,7 +3653,7 @@ h1:focus {
 .crucigrama {
   display: block;
   /* Lo más grande que quepa a lo alto y a lo ancho, con la forma del crucigrama. */
-  width: min(52vw, calc((100vh - 48px - var(--alto-herramientas, 0px)) * var(--crucigrama-proporcion)));
+  width: min(44vw, calc((100vh - 48px - var(--alto-herramientas, 0px)) * var(--crucigrama-proporcion)));
   aspect-ratio: var(--crucigrama-proporcion);
   height: auto;
   max-height: calc(100vh - 48px - var(--alto-herramientas, 0px));
@@ -3733,24 +3733,13 @@ h1:focus {
 
 .crucigrama-pista {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.4em;
-  width: 100%;
-  min-height: 48px;
-  padding: 0.1em 0.3em;
+  padding: 0.05em 0.25em;
   border: 3px solid transparent;
-  border-radius: var(--radio, 8px);
-  background: transparent;
-  color: inherit;
-  font: inherit;
+  border-radius: var(--radio);
   font-weight: 600;
-  text-align: left;
   cursor: pointer;
-}
-
-.crucigrama-pista:focus-visible {
-  outline: 3px solid var(--texto-color);
-  outline-offset: 1px;
 }
 
 .crucigrama-pista__numero {
@@ -3778,7 +3767,7 @@ h1:focus {
 
 .proyeccion-crucigrama__destacada {
   /* Alto fijo: cambiar de pista no mueve nada; la letra se achica si la pista es larga. */
-  height: 132px;
+  height: 116px;
   margin: 0;
   overflow: hidden;
   font-weight: 700;

@@ -21,13 +21,13 @@ test('crucigrama: se elige a mano, se toca una pista para leerla en grande y otr
   // Sin revelar, las casillas están vacías.
   await expect(page.locator('.crucigrama__letra')).toHaveCount(0)
 
-  const pista = page.getByRole('button', { name: /Absorbe el agua del suelo/ })
+  const pista = page.locator('.crucigrama-pista', { hasText: 'Absorbe el agua del suelo' })
   await pista.click()
   await expect(page.locator('.proyeccion-crucigrama__destacada')).toContainText('4 letras')
   await expect(page.locator('.crucigrama__cuadro--elegido')).toHaveCount(4)
   await pista.click()
   await expect(page.getByText('1 de 3 palabras')).toBeVisible()
-  await expect(pista).toBeDisabled()
+  await expect(pista).toHaveClass(/crucigrama-pista--revelada/)
   await expect(page.locator('.crucigrama__letra')).toHaveCount(4)
 
   // Espacio elige la siguiente y, otra vez, la muestra; ← deshace.
@@ -42,11 +42,15 @@ test('crucigrama: se elige a mano, se toca una pista para leerla en grande y otr
   await expect(page.getByText('0 de 3 palabras')).toBeVisible()
 })
 
-test('crucigrama: tocar una casilla elige su palabra', async ({ page }) => {
+test('crucigrama: tocar una casilla elige su palabra y tocarla otra vez la revela', async ({ page }) => {
   await crearCrucigrama(page, PLANTA)
   await page.getByRole('button', { name: 'Proyectar', exact: true }).click()
-  await page.locator('.crucigrama__casilla').first().click()
+  // La última casilla de la cuadrícula es de una sola palabra (nunca está en un cruce al final de ambas).
+  const casilla = page.locator('.crucigrama__casilla').last()
+  await casilla.click()
   await expect(page.locator('.crucigrama-pista--elegida')).toHaveCount(1)
+  await casilla.click()
+  await expect(page.getByText('1 de 3 palabras')).toBeVisible()
 })
 
 test('crucigrama: en fácil se ve la primera letra y se imprime con su pauta', async ({ page }) => {
