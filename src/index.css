@@ -118,6 +118,7 @@
   --tipo-completar: #0e9488;
   --tipo-rosco: #3a56c5;
   --tipo-quien-soy: #9a6a3a;
+  --tipo-sopa: #5f7f1a;
   --icono-tipo-opacidad: 0.35;
 
   font-family: var(--f-texto);
@@ -161,6 +162,7 @@
   --tipo-completar: #3fe0cf;
   --tipo-rosco: #8fa6ff;
   --tipo-quien-soy: #e0a66a;
+  --tipo-sopa: #c5e86c;
   --icono-tipo-opacidad: 0.5;
   --cuadricula: transparent;
   --cuadricula-proyeccion: transparent;
@@ -3417,5 +3419,220 @@ h1:focus {
 @media print {
   .pie-informacion {
     display: none;
+  }
+}
+
+/* ---------- Sopa de letras: la cuadrícula a la izquierda, la lista de palabras a la derecha ---------- */
+.proyeccion-sopa {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.sopa {
+  display: block;
+  width: min(calc(100vh - 48px - var(--alto-herramientas, 0px)), 60vw);
+  height: min(calc(100vh - 48px - var(--alto-herramientas, 0px)), 60vw);
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  /* Arrastrar el dedo marca la palabra; no mueve la página. */
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.sopa__fondo {
+  fill: var(--superficie);
+  stroke: var(--borde-color);
+  stroke-width: 0.06;
+}
+
+.sopa__celda {
+  fill: transparent;
+  stroke: var(--borde-suave);
+  stroke-width: 0.02;
+}
+
+/* La primera letra elegida: rellena con el color de la sopa, para tocar después la última. */
+.sopa__celda--elegida {
+  fill: var(--tipo-sopa);
+  fill-opacity: 0.45;
+  stroke: var(--texto-color);
+  stroke-width: 0.08;
+}
+
+.sopa__marcas,
+.sopa__letras {
+  pointer-events: none;
+}
+
+.sopa__letras text {
+  fill: var(--texto-color);
+}
+
+/* Cada palabra encontrada queda encerrada en una franja de color, como con un destacador. */
+.sopa__marca {
+  stroke-width: 0.78;
+  stroke-linecap: round;
+  stroke-opacity: 0.5;
+  stroke: var(--sopa-color, var(--tipo-sopa));
+}
+
+.sopa__marca--borrador {
+  stroke: var(--texto-suave);
+  stroke-opacity: 0.3;
+}
+
+.sopa__marca--0, .sopa-palabra--0 { --sopa-color: var(--tipo-ruleta); }
+.sopa__marca--1, .sopa-palabra--1 { --sopa-color: var(--tipo-preguntas); }
+.sopa__marca--2, .sopa-palabra--2 { --sopa-color: var(--tipo-clasificar); }
+.sopa__marca--3, .sopa-palabra--3 { --sopa-color: var(--tipo-verdadero-falso); }
+.sopa__marca--4, .sopa-palabra--4 { --sopa-color: var(--tipo-tarjetas); }
+.sopa__marca--5, .sopa-palabra--5 { --sopa-color: var(--tipo-ordenar); }
+.sopa__marca--6, .sopa-palabra--6 { --sopa-color: var(--tipo-completar); }
+.sopa__marca--7, .sopa-palabra--7 { --sopa-color: var(--tipo-parejas); }
+
+.proyeccion-sopa__panel {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: var(--espacio-2);
+}
+
+.proyeccion-sopa__cuenta {
+  font-size: var(--texto-grande);
+  font-weight: 700;
+}
+
+.proyeccion-sopa__lista {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 1em;
+  line-height: 1.25;
+  align-content: center;
+}
+
+.sopa-palabra {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  break-inside: avoid;
+  padding: 0.05em 0;
+  font-weight: 800;
+}
+
+.sopa-palabra__numero {
+  min-width: 1.3em;
+  font-size: 0.6em;
+  color: var(--texto-suave);
+  text-align: right;
+}
+
+/* Encontrada: tachada, con el color de su franja a un lado (no solo el color, por el daltonismo). */
+.sopa-palabra--encontrada .sopa-palabra__texto {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.1em;
+  opacity: 0.55;
+  box-shadow: inset 0.3em 0 0 var(--sopa-color);
+  padding-left: 0.45em;
+}
+
+.proyeccion-sopa__aviso {
+  /* Siempre dos líneas de alto: cambiar el mensaje no achica la lista. */
+  min-height: 2.6em;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.proyeccion-sopa__aviso--bien {
+  color: var(--correcta);
+}
+
+.proyeccion-sopa__aviso--mal {
+  color: var(--peligro);
+}
+
+.proyeccion-sopa__controles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-1);
+}
+
+.proyeccion-sopa__controles .boton {
+  min-height: 64px;
+  font-size: 26px;
+}
+
+.proyeccion-sopa__ancho {
+  grid-column: 1 / -1;
+}
+
+/* Pantalla vertical o muy angosta: la sopa arriba, la lista abajo. */
+@media (max-aspect-ratio: 1/1) {
+  .proyeccion-sopa {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .sopa {
+    width: min(92vw, calc(55vh - var(--alto-herramientas, 0px) / 2));
+    height: min(92vw, calc(55vh - var(--alto-herramientas, 0px) / 2));
+  }
+
+  .proyeccion-sopa__panel {
+    width: 100%;
+  }
+}
+
+/* La sopa en papel: cuadrados parejos y letra grande, para encerrar las palabras con lápiz. */
+.hoja__sopa {
+  --sopa-celda: min(11mm, calc(160mm / var(--sopa-tamano)));
+  margin: 6mm auto 0;
+  border-collapse: collapse;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+}
+
+.hoja__sopa td {
+  width: var(--sopa-celda);
+  height: var(--sopa-celda);
+  padding: 0;
+  border: 1px solid #999999;
+  text-align: center;
+  font-size: calc(var(--sopa-celda) * 0.6);
+  line-height: 1;
+}
+
+.hoja__sopa-letra--pauta {
+  background: #d9d9d9;
+  font-weight: 900;
+}
+
+.hoja__palabras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 8mm;
+  margin: 6mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15pt;
+  font-weight: 700;
+}
+
+.hoja--sopa {
+  break-inside: avoid;
+}
+
+@media print {
+  .hoja__sopa-letra--pauta {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }

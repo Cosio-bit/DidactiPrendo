@@ -18,6 +18,8 @@ import { ProyeccionPreguntas } from '../blocks/preguntas/ProyeccionPreguntas.tsx
 import { comoPreguntas, esListaDeAfirmaciones } from '../blocks/preguntas/verdaderoFalso.ts'
 import { esListaDeAdivinanzas } from '../blocks/quien-soy/logica.ts'
 import { ProyeccionQuienSoy } from '../blocks/quien-soy/ProyeccionQuienSoy.tsx'
+import { esListaDePalabras, leerConfigSopa } from '../blocks/sopa/logica.ts'
+import { ProyeccionSopa } from '../blocks/sopa/ProyeccionSopa.tsx'
 import { leerConfigTarjetas } from '../blocks/tarjetas/logica.ts'
 import { ProyeccionTarjetas } from '../blocks/tarjetas/ProyeccionTarjetas.tsx'
 import { textos } from '../i18n/es-CL.ts'
@@ -114,6 +116,8 @@ function mensajeSiNoSePuede(b: Block): string | undefined {
       return esListaDeDefiniciones(b.items) && b.items.length > 0 ? undefined : t.sinDefiniciones
     case 'quien-soy':
       return esListaDeAdivinanzas(b.items) && sePuedeProyectar('quien-soy', b.items) ? undefined : t.sinAdivinanzas
+    case 'sopa':
+      return esListaDePalabras(b.items) && sePuedeProyectar('sopa', b.items) ? undefined : t.sinPalabrasSopa
     default:
       return t.tipoNoDisponible
   }
@@ -251,6 +255,18 @@ function Actividad({ bloque: b }: { bloque: Block }) {
       <ProyeccionQuienSoy
         key={b.id}
         adivinanzas={adivinanzas}
+        onSalir={() => salir(id)}
+        textoVolver={textoVolver(id)}
+      />
+    )
+  }
+
+  if (b.type === 'sopa' && esListaDePalabras(b.items)) {
+    return (
+      <ProyeccionSopa
+        key={b.id}
+        palabras={b.items}
+        config={leerConfigSopa(b.config)}
         onSalir={() => salir(id)}
         textoVolver={textoVolver(id)}
       />

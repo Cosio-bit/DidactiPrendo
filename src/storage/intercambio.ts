@@ -14,6 +14,7 @@ const TIPOS: BlockType[] = [
   'completar',
   'rosco',
   'quien-soy',
+  'sopa',
   'marcador',
   'temporizador',
 ]

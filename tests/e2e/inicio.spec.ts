@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('la pantalla de inicio saluda al profe y ofrece dos acciones grandes, crear con IA, las once actividades y cargar material', async ({ page }) => {
+test('la pantalla de inicio saluda al profe y ofrece dos acciones grandes, crear con IA, las doce actividades y cargar material', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Hola, profe' })).toBeVisible()
 
@@ -21,6 +21,7 @@ test('la pantalla de inicio saluda al profe y ofrece dos acciones grandes, crear
     /^Completar la frase/,
     /^Rosco de letras/,
     /^¿Quién soy\?/,
+    /^Sopa de letras/,
     'Cargar material',
   ])
   for (const boton of await acciones.all()) {

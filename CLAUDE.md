@@ -4,7 +4,7 @@ Este archivo lo lee Claude Code al comenzar cada sesión. Resume qué se constru
 
 ## Qué es
 
-Aplicación web para que profesores chilenos creen **bloques didácticos vacíos** (ruleta, selección múltiple, parejas, términos pareados, verdadero o falso, ordenar, clasificar, tarjetas, completar la frase, rosco de letras y ¿quién soy?) y los **proyecten en la sala** con un data o una pizarra interactiva. El marcador por equipos y el temporizador acompañan a cualquier bloque.
+Aplicación web para que profesores chilenos creen **bloques didácticos vacíos** (ruleta, selección múltiple, parejas, términos pareados, verdadero o falso, ordenar, clasificar, tarjetas, completar la frase, rosco de letras, ¿quién soy? y sopa de letras) y los **proyecten en la sala** con un data o una pizarra interactiva. El marcador por equipos y el temporizador acompañan a cualquier bloque.
 
 - La aplicación **no entrega contenido**: el profesor pone el suyo.
 - La forma principal de crear un bloque es **pegar texto plano** (una lista, preguntas copiadas de Word o de ChatGPT) y que el bloque se arme solo.
@@ -79,6 +79,7 @@ src/
     completar/         completar la frase
     rosco/             el rosco de letras
     quien-soy/         pistas de a una
+    sopa/              sopa de letras: la cuadrícula, marcar palabras y la hoja para imprimir
     marcador/
     temporizador/
   storage/             Dexie: guardar, listar, exportar, importar
@@ -95,7 +96,7 @@ tests/
 ```ts
 type BlockType =
   | "ruleta" | "preguntas" | "parejas" | "terminos-pareados" | "verdadero-falso" | "ordenar" | "clasificar"
-  | "tarjetas" | "completar" | "rosco" | "quien-soy"
+  | "tarjetas" | "completar" | "rosco" | "quien-soy" | "sopa"
   | "marcador" | "temporizador";
 
 interface Block {
@@ -152,7 +153,10 @@ Para pasar actividades entre computadores (`src/storage/intercambio.ts`):
   - También `Con la A:`, `Contiene la X:`, `… Respuesta: palabra` o una tabla `Letra | Definición | Palabra`.
   - Sin letra, la saca de la palabra (el lado más corto). El rosco queda en orden alfabético, con la Ñ después de la N.
 - **¿Quién soy?**: la respuesta en la primera línea y debajo las pistas, de la más difícil a la más fácil; una línea vacía entre adivinanzas. También sirve una línea `Respuesta: …` (como lo escribe ChatGPT).
-- El lector **nunca sugiere Ordenar ni Tarjetas** (se ven igual que una lista para la ruleta o que las parejas): el profe los elige.
+- **Sopa de letras**: una palabra por línea (o separadas por comas). En la cuadrícula van en mayúsculas, sin tildes ni espacios ("sistema solar" → SISTEMASOLAR); la Ñ se mantiene. De 3 a 15 letras; avisa sobre 15 palabras.
+  - Dificultad en las opciones: fácil (hacia el lado y hacia abajo), media (también en diagonal, la inicial) y difícil (también al revés).
+  - La cuadrícula sale de una semilla calculada con las palabras y la dificultad: la proyección y la hoja impresa muestran la misma sopa.
+- El lector **nunca sugiere Ordenar, Tarjetas ni Sopa de letras** (se ven igual que una lista para la ruleta o que las parejas): el profe los elige.
 - Debe tolerar texto copiado de Word, Google Docs, Excel (tabulaciones) y ChatGPT (negritas `**`, numeración, títulos).
 - Ante una duda, el lector **sugiere** un tipo de bloque y muestra una vista previa; nunca falla en silencio.
 

@@ -2,7 +2,9 @@ import { useId, useState } from 'react'
 import { esListaDePreguntas, letrasParaTarjetas } from '../blocks/preguntas/logica.ts'
 import { PreguntasEnPapel, Tarjetas } from '../blocks/preguntas/Impresion.tsx'
 import { comoPreguntas, esListaDeAfirmaciones, LETRAS_VF } from '../blocks/preguntas/verdaderoFalso.ts'
-import type { Pregunta } from '../parser/tipos.ts'
+import { SopaEnPapel } from '../blocks/sopa/Impresion.tsx'
+import { armarSopa, esListaDePalabras, leerConfigSopa, semillaInicial } from '../blocks/sopa/logica.ts'
+import type { PalabraSopa, Pregunta } from '../parser/tipos.ts'
 import type { Block } from '../storage/modelo.ts'
 import { textos } from '../i18n/es-CL.ts'
 import { irA } from '../navegacion.ts'
@@ -36,6 +38,7 @@ export function Imprimir({ id }: { id: string }) {
   if (!bloque.listo) return <section>{encabezado}</section>
 
   const b = bloque.valor
+  if (b?.type === 'sopa' && esListaDePalabras(b.items) && b.items.length >= 2) return <ImprimirSopa bloque={b} palabras={b.items} />
   const datos = b ? imprimible(b) : null
   if (!b || !datos) {
     return (
@@ -94,6 +97,35 @@ export function Imprimir({ id }: { id: string }) {
         ) : (
           <PreguntasEnPapel titulo={nombreVisible(b)} preguntas={preguntas} verdaderoFalso={verdaderoFalso} />
         )}
+      </div>
+    </section>
+  )
+}
+
+/** La sopa de letras: la misma cuadrícula que se proyecta, con su pauta. */
+function ImprimirSopa({ bloque: b, palabras }: { bloque: Block; palabras: PalabraSopa[] }) {
+  const { dificultad } = leerConfigSopa(b.config)
+  const sopa = armarSopa(
+    palabras.map((p) => p.letras),
+    dificultad,
+    semillaInicial(palabras, dificultad),
+  )
+  return (
+    <section className="imprimir">
+      <div className="imprimir__opciones no-imprimir">
+        <div className="editor__cabecera">
+          <h1 tabIndex={-1}>{t.titulo}</h1>
+          <div className="editor__acciones">
+            <Boton variante="navegacion" onClick={() => irA({ pantalla: 'editor', id: b.id })}>{t.volver}</Boton>
+            <Boton variante="principal" onClick={() => window.print()}>
+              {t.imprimir}
+            </Boton>
+          </div>
+        </div>
+        <p className="nota">{t.explicacionSopa}</p>
+      </div>
+      <div className="hojas">
+        <SopaEnPapel titulo={nombreVisible(b)} palabras={palabras} sopa={sopa} dificultad={dificultad} />
       </div>
     </section>
   )

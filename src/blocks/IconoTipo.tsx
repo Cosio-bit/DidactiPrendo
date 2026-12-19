@@ -128,6 +128,17 @@ const DIBUJOS: Record<TipoLectura, { relleno: ReactNode; trazo: ReactNode }> = {
       </>
     ),
   },
+  // Una cuadrícula de letras con una palabra encerrada en diagonal.
+  sopa: {
+    relleno: <rect x="1.5" y="1.5" width="21" height="21" rx="2" />,
+    trazo: (
+      <>
+        <rect x="1.5" y="1.5" width="21" height="21" rx="2" />
+        <path d="M8.5 1.5v21M15.5 1.5v21M1.5 8.5h21M1.5 15.5h21" strokeWidth="1" />
+        <path d="M3.2 6.4l3.2-3.2 14.4 14.4-3.2 3.2z" />
+      </>
+    ),
+  },
 }
 
 /** El dibujo del tipo de actividad, en su color; decorativo, porque el nombre del tipo ya está escrito al lado. */

@@ -10,6 +10,7 @@ export type BlockType =
   | 'completar'
   | 'rosco'
   | 'quien-soy'
+  | 'sopa'
   | 'marcador'
   | 'temporizador'
 

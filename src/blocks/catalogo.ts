@@ -15,6 +15,7 @@ export const TIPOS_CON_TEXTO: TipoLectura[] = [
   'completar',
   'rosco',
   'quien-soy',
+  'sopa',
 ]
 
 export function esTipoConTexto(tipo: BlockType): tipo is TipoLectura {
@@ -29,6 +30,7 @@ export function sePuedeProyectar(tipo: BlockType, items: unknown): boolean {
     case 'parejas':
     case 'terminos-pareados':
     case 'ordenar':
+    case 'sopa':
       return items.length >= 2
     case 'preguntas':
     case 'verdadero-falso':
@@ -48,7 +50,7 @@ export function sePuedeProyectar(tipo: BlockType, items: unknown): boolean {
 
 /** Tipos que se pueden imprimir (tarjetas para responder y la actividad en papel). */
 export function sePuedeImprimir(tipo: BlockType): boolean {
-  return tipo === 'preguntas' || tipo === 'verdadero-falso'
+  return tipo === 'preguntas' || tipo === 'verdadero-falso' || tipo === 'sopa'
 }
 
 /** Usan las opciones de tiempo por pregunta. */

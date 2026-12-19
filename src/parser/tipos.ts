@@ -10,6 +10,7 @@ export type TipoLectura =
   | 'completar'
   | 'rosco'
   | 'quien-soy'
+  | 'sopa'
 
 export interface Alternativa {
   texto: string
@@ -63,6 +64,14 @@ export interface Adivinanza {
   pistas: string[]
 }
 
+/** Una palabra de la sopa de letras: como la escribió el profe y como va en la cuadrícula. */
+export interface PalabraSopa {
+  /** Tal como la escribió el profe ("Sistema solar"); es lo que se ve en la lista. */
+  texto: string
+  /** En mayúsculas, sin tildes ni espacios ("SISTEMASOLAR"); la Ñ sigue siendo Ñ. */
+  letras: string
+}
+
 export type CodigoAdvertencia =
   | 'sin-elementos'
   | 'sin-preguntas'
@@ -95,6 +104,10 @@ export type CodigoAdvertencia =
   | 'sin-adivinanzas'
   | 'sin-pistas'
   | 'demasiadas-pistas'
+  | 'sin-palabras'
+  | 'palabras-cortas'
+  | 'palabras-largas'
+  | 'demasiadas-palabras'
 
 export interface Advertencia {
   codigo: CodigoAdvertencia
@@ -122,3 +135,4 @@ export type Lectura =
   | (LecturaBase & { tipo: 'completar'; elementos: Frase[] })
   | (LecturaBase & { tipo: 'rosco'; elementos: Definicion[] })
   | (LecturaBase & { tipo: 'quien-soy'; elementos: Adivinanza[] })
+  | (LecturaBase & { tipo: 'sopa'; elementos: PalabraSopa[] })

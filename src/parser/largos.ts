@@ -56,5 +56,8 @@ export function textosLargos(lectura: Lectura): string[] {
       ])
     case 'quien-soy':
       return lectura.elementos.flatMap((a) => a.pistas.flatMap((p) => largo(p, LARGO_MAXIMO.pista)))
+    case 'sopa':
+      // El lector ya deja fuera las palabras que no caben en la cuadrícula.
+      return []
   }
 }

@@ -66,6 +66,7 @@ test('proyección: nada se desplaza dentro de la pantalla, ni con textos largos'
     [`La [primera] parte de ${largo}, y la [segunda] parte de ${largo}, y la [tercera] de ${largo}.`, 'Completar'],
     [Array.from({ length: 27 }, (_, i) => `${'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'[i]}: ${largo} = palabra`).join('\n'), 'Rosco de letras'],
     [`Respuesta larga\n${Array.from({ length: 8 }, (_, i) => `Pista ${i + 1}: ${largo}`).join('\n')}`, '¿Quién soy'],
+    [Array.from({ length: 15 }, (_, i) => `palabralarga${'abcdefghijklmno'[i]}`).join('\n'), 'Sopa de letras'],
   ]
   for (const [texto, tipo] of casos) {
     await pegar(page, texto, tipo)
@@ -75,6 +76,7 @@ test('proyección: nada se desplaza dentro de la pantalla, ni con textos largos'
     if (tipo === 'Tarjetas') await page.keyboard.press('Space')
     if (tipo === 'Completar' || tipo === '¿Quién soy') await page.getByRole('button', { name: /Mostrar todas|Revelar respuesta/ }).click()
     if (tipo === 'Rosco de letras') await page.keyboard.press('i')
+    if (tipo === 'Sopa de letras') await page.keyboard.press('Space')
     await page.waitForTimeout(400)
     expect(await cuadrosConBarra(page), `${tipo ?? 'texto'}`).toEqual([])
     expect(await textosCortados(page), `${tipo ?? 'texto'}`).toEqual([])

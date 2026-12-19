@@ -3,6 +3,7 @@ import { esTipoConTexto, sePuedeImprimir, sePuedeProyectar, usaTemporizador } fr
 import { leerConfigCompletar } from '../blocks/completar/logica.ts'
 import { leerConfigPreguntas, OPCIONES_DE_TIEMPO } from '../blocks/preguntas/logica.ts'
 import { leerConfigRuleta } from '../blocks/ruleta/logica.ts'
+import { DIFICULTADES, leerConfigSopa, type Dificultad } from '../blocks/sopa/logica.ts'
 import { leerConfigTarjetas } from '../blocks/tarjetas/logica.ts'
 import { textos } from '../i18n/es-CL.ts'
 import { irA } from '../navegacion.ts'
@@ -132,7 +133,7 @@ export function Editor({ id }: { id: string }) {
   }
 
   /** Las opciones de cada tipo conviven en `config`; cada bloque lee las suyas con sus valores iniciales. */
-  function cambiarOpcion(cambio: Record<string, boolean | number>) {
+  function cambiarOpcion(cambio: Record<string, boolean | number | string>) {
     const anterior = actual.config
     const base = typeof anterior === 'object' && anterior !== null ? anterior : {}
     const config = { ...base, ...cambio }
@@ -145,6 +146,7 @@ export function Editor({ id }: { id: string }) {
   const configPreguntas = leerConfigPreguntas(actual.config)
   const configTarjetas = leerConfigTarjetas(actual.config)
   const configCompletar = leerConfigCompletar(actual.config)
+  const configSopa = leerConfigSopa(actual.config)
   const proyectable = sePuedeProyectar(lectura.tipo, lectura.elementos)
 
   const hayTexto = actual.texto.trim() !== ''
@@ -238,6 +240,26 @@ export function Editor({ id }: { id: string }) {
               onChange={(evento) => cambiarOpcion({ bancoDePalabras: evento.target.checked })}
             />
             {textos.completar.banco}
+          </label>
+        </fieldset>
+      )}
+
+      {lectura.tipo === 'sopa' && (
+        <fieldset className="opciones">
+          <legend className="solo-lector">{textos.sopa.opciones}</legend>
+          <label className="opcion">
+            {textos.sopa.dificultad}
+            <select
+              className="campo__entrada opcion__lista"
+              value={configSopa.dificultad}
+              onChange={(evento) => cambiarOpcion({ dificultad: evento.target.value as Dificultad })}
+            >
+              {DIFICULTADES.map((d) => (
+                <option key={d} value={d}>
+                  {textos.sopa.dificultades[d]}
+                </option>
+              ))}
+            </select>
           </label>
         </fieldset>
       )}

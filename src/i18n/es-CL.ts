@@ -12,6 +12,7 @@ type TipoConTexto =
   | 'completar'
   | 'rosco'
   | 'quien-soy'
+  | 'sopa'
 
 /** "a", "a y b", "a, b y c" */
 function enumerar(cosas: string[]): string {
@@ -77,6 +78,7 @@ export const textos = {
       completar: 'Frases con las palabras que faltan',
       rosco: 'Una definición por cada letra',
       'quien-soy': 'Pistas de a una para adivinar',
+      sopa: 'Palabras escondidas para encontrar',
     } satisfies Record<TipoConTexto, string>,
     iaTitulo: '¿No tienes el texto listo?',
     iaAyuda: 'Sube tu guía o cuéntale a la IA qué quieres repasar. Ella te propone juegos y los llena por ti.',
@@ -234,6 +236,7 @@ export const textos = {
     completar: 'Completar la frase',
     rosco: 'Rosco de letras',
     'quien-soy': '¿Quién soy?',
+    sopa: 'Sopa de letras',
     marcador: 'Marcador',
     temporizador: 'Temporizador',
   },
@@ -269,6 +272,7 @@ export const textos = {
       rosco: 'A: Insecto que hace miel = abeja\nB: Mamífero marino más grande = ballena\nC: Ave nacional de Chile = cóndor',
       'quien-soy':
         "Bernardo O'Higgins\nNací en Chillán.\nFui Director Supremo de Chile.\nMi padre fue virrey del Perú.\n\nGabriela Mistral\nFui profesora en el norte y en el sur.\nGané el Premio Nobel de Literatura.",
+      sopa: 'fotosíntesis\nclorofila\nraíz\ntallo\nsemilla\nhoja',
     },
     comoEscribir: {
       ruleta: 'Un elemento por línea: nombres del curso, temas, preguntas para conversar.',
@@ -284,6 +288,7 @@ export const textos = {
       rosco: 'Una letra por línea: la letra con dos puntos, la definición, un signo = y la palabra.',
       'quien-soy':
         'La respuesta en la primera línea y debajo las pistas, de la más difícil a la más fácil. Deja una línea vacía entre una adivinanza y otra.',
+      sopa: 'Una palabra por línea. En la sopa van en mayúsculas, sin tildes y sin espacios, escondidas entre otras letras.',
     },
     listo: 'Listo',
     proyectar: 'Proyectar',
@@ -304,6 +309,15 @@ export const textos = {
     opciones: 'Opciones de completar la frase',
     banco: 'Mostrar abajo las palabras que faltan',
   },
+  sopa: {
+    opciones: 'Opciones de la sopa de letras',
+    dificultad: 'Dificultad',
+    dificultades: {
+      facil: 'Fácil: hacia el lado y hacia abajo',
+      media: 'Media: también en diagonal',
+      dificil: 'Difícil: también al revés',
+    },
+  },
   imprimir: {
     titulo: 'Imprimir',
     volver: 'Volver a la actividad',
@@ -323,6 +337,13 @@ export const textos = {
     nombreYCurso: 'Nombre: ______________________________   Curso: ________',
     instruccion: 'Encierra en un círculo la letra de la alternativa correcta.',
     pauta: (titulo: string) => `Pauta: ${titulo}`,
+    explicacionSopa:
+      'La misma sopa que se proyecta, para resolver en papel. La pauta con las palabras marcadas sale en una hoja aparte.',
+    instruccionSopa: {
+      facil: 'Encuentra las palabras de la lista. Están escritas hacia el lado o hacia abajo.',
+      media: 'Encuentra las palabras de la lista. Están escritas hacia el lado, hacia abajo o en diagonal.',
+      dificil: 'Encuentra las palabras de la lista. Pueden estar en cualquier dirección, también al revés.',
+    },
     sinMarcar: '(sin respuesta marcada)',
   },
   preguntas: {
@@ -453,6 +474,21 @@ export const textos = {
     adivinanzasTerminadas: '¡Terminaron las adivinanzas!',
     teclasQuienSoy: 'Espacio: otra pista, revelar y avanzar · ←: anterior · Esc: volver',
     sinAdivinanzas: 'Esta actividad no tiene adivinanzas con pistas. Sal y revisa el texto.',
+    sopaDe: (n: number) => `Sopa de letras de ${n} por ${n}`,
+    palabrasEncontradas: (n: number, total: number) => `${n} de ${total} ${total === 1 ? 'palabra' : 'palabras'}`,
+    palabrasParaBuscar: 'Palabras para buscar',
+    palabraEncontrada: (palabra: string) => `¡Encontraron «${palabra}»!`,
+    palabraYaEncontrada: (palabra: string) => `«${palabra}» ya está marcada.`,
+    noEsPalabra: 'Ahí no hay una palabra de la lista.',
+    tocaLaPrimera: 'Toquen la primera y la última letra.',
+    tocaLaUltima: 'Ahora, la última letra.',
+    sopaTerminada: '¡Encontraron todas las palabras!',
+    otraSopa: 'Jugar con otra sopa',
+    mostrarUnaPalabra: 'Mostrar una palabra',
+    palabraMostrada: 'la mostró el profe',
+    palabraLista: 'encontrada',
+    teclasSopa: 'Toca la primera y la última letra · Espacio: mostrar una palabra · 1 a 9: mostrar esa palabra · ←: deshacer · Esc: volver',
+    sinPalabrasSopa: 'Esta actividad no tiene palabras para la sopa. Sal y revisa el texto.',
   },
   /** Marcador por equipos y temporizador: acompañan a cualquier actividad proyectada. */
   herramientas: {
@@ -511,6 +547,7 @@ export const textos = {
         completar: ['frase', 'frases'],
         rosco: ['letra', 'letras'],
         'quien-soy': ['adivinanza', 'adivinanzas'],
+        sopa: ['palabra', 'palabras'],
       }[tipo]
       return `${n} ${n === 1 ? singular : plural}`
     },
@@ -650,6 +687,17 @@ export const textos = {
         : `${citar(respuestas)} no tienen pistas. Escríbelas arriba de la respuesta.`,
     demasiadasPistas: (respuestas: string[], maximo: number) =>
       `${citar(respuestas)} ${respuestas.length === 1 ? 'tiene' : 'tienen'} más de ${maximo} pistas. En la sala se leen bien ${maximo} como máximo.`,
+    sinPalabras: 'No encontramos palabras para la sopa. Escribe una palabra por línea, por ejemplo: fotosíntesis.',
+    palabrasCortas: (palabras: string[], minimo: number) =>
+      palabras.length === 1
+        ? `No pusimos ${citar(palabras)} en la sopa porque tiene menos de ${minimo} letras.`
+        : `No pusimos ${citar(palabras)} en la sopa porque tienen menos de ${minimo} letras.`,
+    palabrasLargas: (palabras: string[], maximo: number) =>
+      palabras.length === 1
+        ? `${citar(palabras)} tiene más de ${maximo} letras y no cabe en la sopa. Acórtala o divídela en dos.`
+        : `${citar(palabras)} tienen más de ${maximo} letras y no caben en la sopa. Acórtalas o divídelas en dos.`,
+    demasiadasPalabras: (cantidad: number, maximo: number) =>
+      `Hay ${cantidad} palabras. La sopa se lee bien en la sala con ${maximo} como máximo.`,
     preguntasRepetidas: (numeros: number[]) =>
       `${preguntasN(numeros, 'aparece', 'aparecen')} más de una vez. No las borramos, por si es a propósito.`,
   },
