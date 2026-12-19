@@ -163,9 +163,45 @@ describe('jugar al crucigrama', () => {
     expect(cr.avanzar(j, orden)).toBe(j)
   })
 
+  it('para escribir: las letras se ponen en cualquier orden y la palabra se revisa al completarla', () => {
+    const palabras = ['PERRO', 'GATO']
+    const c = cr.armarCrucigrama(palabras, 1)
+    const perro = cr.celdasDe(c.colocadas[0], 5)
+    let e: cr.Escritas = {}
+    // Primero la última letra, después las otras.
+    e = cr.escribirLetra(e, perro[4], 'O')
+    expect(cr.revisarPalabra(c, 'PERRO', 0, e).estado).toBe('incompleta')
+    for (const [i, l] of [...'PERR'].entries()) e = cr.escribirLetra(e, perro[i], l)
+    expect(cr.revisarPalabra(c, 'PERRO', 0, e)).toEqual({ estado: 'correcta', malas: [] })
+    e = cr.escribirLetra(e, perro[1], 'A')
+    expect(cr.revisarPalabra(c, 'PERRO', 0, e)).toEqual({ estado: 'incorrecta', malas: [perro[1]] })
+    e = cr.borrarLetra(e, perro[1])
+    expect(cr.revisarPalabra(c, 'PERRO', 0, e).estado).toBe('incompleta')
+    expect(cr.borrarLetra(e, perro[1])).toBe(e)
+  })
+
+  it('para escribir: en el cruce la letra sirve a las dos palabras y lo revelado cuenta como escrito', () => {
+    const palabras = ['PERRO', 'GATO']
+    const c = cr.armarCrucigrama(palabras, 1)
+    const visibles = cr.casillasVisibles(c, palabras, [true, false])
+    const gato = cr.celdasDe(c.colocadas[1], 4)
+    let e: cr.Escritas = {}
+    for (const [i, l] of [...'GATO'].entries()) if (!visibles.has(cr.claveCelda(gato[i]))) e = cr.escribirLetra(e, gato[i], l)
+    expect(cr.revisarPalabra(c, 'GATO', 1, e, visibles).estado).toBe('correcta')
+  })
+
+  it('el cursor se mueve dentro de la palabra y se queda en los extremos', () => {
+    const c = cr.armarCrucigrama(['PERRO', 'GATO'], 1)
+    const celdas = cr.celdasDe(c.colocadas[0], 5)
+    expect(cr.moverEnPalabra(c.colocadas[0], 5, celdas[0], 1)).toEqual(celdas[1])
+    expect(cr.moverEnPalabra(c.colocadas[0], 5, celdas[0], -1)).toEqual(celdas[0])
+    expect(cr.moverEnPalabra(c.colocadas[0], 5, celdas[4], 1)).toEqual(celdas[4])
+  })
+
   it('la dificultad parte en normal y lee lo guardado', () => {
     expect(cr.leerConfigCrucigrama(undefined)).toEqual({ dificultad: 'normal' })
     expect(cr.leerConfigCrucigrama({ dificultad: 'facil' })).toEqual({ dificultad: 'facil' })
+    expect(cr.leerConfigCrucigrama({ dificultad: 'escribir' })).toEqual({ dificultad: 'escribir' })
     expect(cr.leerConfigCrucigrama({ dificultad: 'otra' })).toEqual({ dificultad: 'normal' })
   })
 })

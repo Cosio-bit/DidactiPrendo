@@ -63,3 +63,22 @@ test('crucigrama: en fácil se ve la primera letra y se imprime con su pauta', a
   await expect(page.getByText('Sostiene a la planta')).toBeVisible()
   await expect(page.locator('.hoja--pauta').getByText('tallo')).toBeVisible()
 })
+
+test('crucigrama para escribir: se escriben las letras en cualquier orden y se revisa la palabra', async ({ page }) => {
+  await crearCrucigrama(page, PLANTA)
+  await page.getByLabel('Dificultad').selectOption('escribir')
+  await expect(page.getByRole('status')).toHaveText('Guardado')
+  await page.getByRole('button', { name: 'Proyectar', exact: true }).click()
+
+  await page.locator('.crucigrama-pista', { hasText: 'Sostiene a la planta' }).click()
+  await expect(page.locator('.crucigrama__cuadro--cursor')).toHaveCount(1)
+  // Una letra mal: al completar la palabra, se avisa.
+  await page.keyboard.type('TALLA')
+  await expect(page.getByText('Hay letras que no corresponden.', { exact: false })).toBeVisible()
+  await expect(page.locator('.crucigrama__letra--mala')).toHaveCount(1)
+  // Se corrige solo esa letra: la palabra queda bien.
+  await page.keyboard.press('Backspace')
+  await page.keyboard.type('O')
+  await expect(page.getByText('¡Bien! «tallo» está correcta.')).toBeVisible()
+  await expect(page.getByText('1 de 3 palabras')).toBeVisible()
+})

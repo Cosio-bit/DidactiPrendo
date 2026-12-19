@@ -2,12 +2,15 @@
 import type { PalabraCrucigrama } from '../../parser/tipos.ts'
 import { generador, semillaDe } from '../sopa/logica.ts'
 
-export type DificultadCrucigrama = 'normal' | 'facil'
+export type DificultadCrucigrama = 'normal' | 'facil' | 'escribir'
 
-export const DIFICULTADES_CRUCIGRAMA: DificultadCrucigrama[] = ['normal', 'facil']
+export const DIFICULTADES_CRUCIGRAMA: DificultadCrucigrama[] = ['normal', 'facil', 'escribir']
 
 export interface ConfigCrucigrama {
-  /** Normal: casillas vacías. Fácil: la primera letra de cada palabra está a la vista. */
+  /**
+   * Normal: casillas vacías. Fácil: la primera letra de cada palabra está a la vista.
+   * Escribir: se escriben las letras en las casillas, en cualquier orden, y la app revisa la palabra.
+   */
   dificultad: DificultadCrucigrama
 }
 
@@ -385,4 +388,59 @@ export function deshacer(juego: JuegoCrucigrama): JuegoCrucigrama {
 export function contar(juego: JuegoCrucigrama) {
   const reveladas = juego.reveladas.filter(Boolean).length
   return { reveladas, total: juego.reveladas.length, terminado: reveladas === juego.reveladas.length }
+}
+
+// ---------- Escribir las letras en las casillas ----------
+
+/** Lo que se escribió, por casilla ("fila,columna" → letra). En un cruce, la letra sirve a las dos palabras. */
+export type Escritas = Record<string, string>
+
+export const claveCelda = (c: Celda) => `${c.fila},${c.columna}`
+
+export function escribirLetra(escritas: Escritas, celda: Celda, letra: string): Escritas {
+  return { ...escritas, [claveCelda(celda)]: letra }
+}
+
+export function borrarLetra(escritas: Escritas, celda: Celda): Escritas {
+  const k = claveCelda(celda)
+  if (!(k in escritas)) return escritas
+  const { [k]: _borrada, ...resto } = escritas
+  return resto
+}
+
+/** La casilla de al lado dentro de la palabra (paso +1 o -1); en los extremos se queda donde está. */
+export function moverEnPalabra(colocada: Colocada, largo: number, celda: Celda, paso: 1 | -1): Celda {
+  const celdas = celdasDe(colocada, largo)
+  const i = celdas.findIndex((c) => c.fila === celda.fila && c.columna === celda.columna)
+  if (i === -1) return celdas[0]
+  return celdas[Math.min(largo - 1, Math.max(0, i + paso))]
+}
+
+export type EstadoPalabra = 'incompleta' | 'correcta' | 'incorrecta'
+
+/**
+ * ¿Cómo va la palabra? Las casillas ya reveladas (por una palabra que la cruza) cuentan como bien escritas.
+ * Si está completa y no calza, dice cuáles letras están malas.
+ */
+export function revisarPalabra(
+  crucigrama: Crucigrama,
+  letras: string,
+  indice: number,
+  escritas: Escritas,
+  visibles: Set<string> = new Set(),
+): { estado: EstadoPalabra; malas: Celda[] } {
+  const celdas = celdasDe(crucigrama.colocadas[indice], letras.length)
+  const puestas = celdas.map((c) => (visibles.has(claveCelda(c)) ? letras[celdas.indexOf(c)] : escritas[claveCelda(c)]))
+  if (puestas.some((l) => !l)) return { estado: 'incompleta', malas: [] }
+  const malas = celdas.filter((_, i) => puestas[i] !== letras[i])
+  return { estado: malas.length === 0 ? 'correcta' : 'incorrecta', malas }
+}
+
+/** Las casillas que se ven con su letra: las de las palabras reveladas. */
+export function casillasVisibles(crucigrama: Crucigrama, palabras: string[], reveladas: boolean[]): Set<string> {
+  const visibles = new Set<string>()
+  crucigrama.colocadas.forEach((c, i) => {
+    if (reveladas[i]) celdasDe(c, palabras[i].length).forEach((x) => visibles.add(claveCelda(x)))
+  })
+  return visibles
 }

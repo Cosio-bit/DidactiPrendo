@@ -331,6 +331,7 @@ export const textos = {
     dificultades: {
       normal: 'Normal: casillas vacías',
       facil: 'Fácil: con la primera letra de cada palabra',
+      escribir: 'Para escribir: el curso dicta y se escriben las letras en las casillas',
     },
   },
   imprimir: {
@@ -365,6 +366,7 @@ export const textos = {
       normal: 'Lee cada pista y escribe la palabra en las casillas que empiezan con su número, una letra por casilla.',
       facil:
         'Lee cada pista y escribe la palabra en las casillas que empiezan con su número. La primera letra de cada palabra ya está escrita.',
+      escribir: 'Lee cada pista y escribe la palabra en las casillas que empiezan con su número, una letra por casilla.',
     },
     sinMarcar: '(sin respuesta marcada)',
   },
@@ -525,6 +527,14 @@ export const textos = {
     crucigramaTerminado: '¡Crucigrama completo!',
     otroCrucigrama: 'Jugar con otro orden',
     teclasCrucigrama: 'Espacio: elegir la siguiente pista y mostrar su palabra · ←: deshacer · Esc: volver',
+    teclasCrucigramaEscribir:
+      'Toca una casilla y escribe con el teclado, en el orden que quieras · Retroceso: borrar · Flechas: moverse · Esc: dejar de escribir',
+    eligePistaEscribir: 'Toquen una casilla o una pista y escriban la palabra con el teclado.',
+    escribanLaPalabra: 'Escriban la palabra',
+    letrasMalas: 'Hay letras que no corresponden. Corríjanlas o muestren la palabra.',
+    palabraCorrecta: (palabra: string) => `¡Bien! «${palabra}» está correcta.`,
+    escribirLetras: 'Escribir las letras del crucigrama',
+    letraEscrita: 'escrita',
     sinPalabrasCrucigrama: 'Esta actividad no tiene palabras con pista. Sal y revisa el texto.',
   },
   /** Marcador por equipos y temporizador: acompañan a cualquier actividad proyectada. */

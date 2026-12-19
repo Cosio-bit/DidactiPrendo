@@ -3848,3 +3848,48 @@ h1:focus {
   padding: 0;
   list-style: none;
 }
+
+/* Crucigrama para escribir: el cuadro de texto escondido, la casilla del cursor y las letras escritas. */
+.crucigrama__entrada {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  /* 16 px: así el celular no agranda la página al abrir el teclado. */
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.crucigrama__cuadro--cursor {
+  fill: var(--tipo-ruleta);
+  fill-opacity: 0.7;
+  stroke-width: 0.12;
+}
+
+.crucigrama__letra--escrita {
+  fill: var(--texto-color);
+  font-weight: 700;
+  font-family: var(--f-texto);
+}
+
+.crucigrama__letra--mala {
+  fill: var(--peligro);
+}
+
+.crucigrama__raya {
+  stroke: var(--peligro);
+  stroke-width: 0.06;
+  pointer-events: none;
+}
+
+.proyeccion-crucigrama__cual--mal {
+  color: var(--peligro);
+}
+
+.proyeccion-crucigrama__bien {
+  color: var(--correcta);
+}
