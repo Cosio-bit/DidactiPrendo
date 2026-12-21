@@ -179,3 +179,39 @@ npm run test:e2e   pruebas de punta a punta (Playwright)
 - Antes de dar algo por terminado, revisarlo con la ventana del navegador en 1024×768 y solo con teclado.
 - Cambios pequeños, un commit por tarea.
 - Si una decisión choca con las reglas no negociables, preguntar antes de seguir.
+
+## Estado del ramo para el widget del celular
+
+Este proyecto es del ramo **Dirección de Empresas**. Su avance se publica en `estado-direccion-de-empresas.md` (raíz del repo) para un widget del celular.
+
+- **Cuándo actualizarlo:** cada vez que cambie el avance (se termina un paso de una entrega, aparece una fecha o una evaluación nueva). Después de actualizarlo, subirlo a Google Drive con el conector de Google Drive (no con rclone):
+  1. Buscar la carpeta "Estado ramos" en Mi unidad. Si no existe, crearla ahí. Si hay más de una, usar la más antigua (hoy, id `1_wBuTB2s4m9NBA6N2pd1DoCwUymjhOOE`).
+  2. Buscar `estado-direccion-de-empresas.md` (sin contar la papelera). Si existe (hoy, id `1aTeYHXm1L6P93XTgC3r8qs3lmWWbv4V8`), subirle el contenido nuevo como revisión (`upload_file_revision`, tipo `text/markdown`). Si no existe, crearlo en la carpeta con tipo `text/markdown` y sin convertirlo a Documento de Google.
+  3. Nunca dejar dos archivos con el mismo nombre: buscar antes de crear y comprobar después.
+- **Contenido:** SOLO un bloque ```json con esta forma:
+  ```json
+  {
+    "ramo": "máx. 28 caracteres",
+    "actualizado": "AAAA-MM-DDTHH:MM:SS-03:00",
+    "avance": 0,
+    "falta": "lo más importante que falta, máx. 60 caracteres",
+    "evaluaciones": [
+      {
+        "nombre": "máx. 30 caracteres",
+        "tipo": "prueba | control | lab | tarea | proyecto | examen",
+        "fecha": "AAAA-MM-DD o null",
+        "rendida": false,
+        "avance": 0,
+        "pasos": [{"paso": "…", "listo": true}],
+        "falta": "máx. 50 caracteres"
+      }
+    ]
+  }
+  ```
+- **Reglas:**
+  - Todas las evaluaciones del semestre, ordenadas por fecha (las `null` al final). Las rendidas van con `"rendida": true` y `"avance": 100`.
+  - Avance de una evaluación = pasos listos / pasos totales × 100, redondeado. Pasos = entregables reales de su preparación (máx. 6).
+  - La app no es una evaluación aparte: va implícita en cada entrega (mercado 30%, técnico 30%, legal y financiero 40%). Las fases de `PLAN.md` no se cuentan como evaluación.
+  - Avance del ramo = promedio del avance de sus evaluaciones.
+  - Solo datos que estén en el repo o en el calendario: no inventar fechas ni evaluaciones; si no se sabe, `null`.
+  - Nada de notas, contraseñas, datos de compañeros ni nada privado: solo avance de estudio.
