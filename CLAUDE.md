@@ -186,8 +186,8 @@ Este proyecto es del ramo **Dirección de Empresas**. Su avance se publica en `e
 
 - **Cuándo actualizarlo:** cada vez que cambie el avance (se termina un paso de una entrega, aparece una fecha o una evaluación nueva). Después de actualizarlo, subirlo a Google Drive con el conector de Google Drive (no con rclone):
   1. Buscar la carpeta "Estado ramos" en Mi unidad. Si no existe, crearla ahí. Si hay más de una, usar la más antigua (hoy, id `1_wBuTB2s4m9NBA6N2pd1DoCwUymjhOOE`).
-  2. Buscar `estado-direccion-de-empresas.md` (sin contar la papelera). Si existe (hoy, id `1aTeYHXm1L6P93XTgC3r8qs3lmWWbv4V8`), subirle el contenido nuevo como revisión (`upload_file_revision`, tipo `text/markdown`). Si no existe, crearlo en la carpeta con tipo `text/markdown` y sin convertirlo a Documento de Google.
-  3. Nunca dejar dos archivos con el mismo nombre: buscar antes de crear y comprobar después.
+  2. Buscar `estado-direccion-de-empresas.md` en la carpeta (sin contar la papelera; hoy, id `1NWwqueDDCQmVI4xMSx6S3n7T_QrHLQ5E`). El conector no puede cambiar el contenido de un archivo (`update_file` solo cambia metadatos y no hay `upload_file_revision`). Por eso: crear el nuevo con `create_file` (`parentId` de la carpeta, `contentMimeType: text/markdown`, `disableConversionToGoogleType: true`) y después mandar el viejo a la papelera con `trash_file`. El id cambia; anotar el nuevo aquí.
+  3. Nunca dejar dos archivos con el mismo nombre: buscar antes de crear y comprobar después que queda uno solo y que su `fileSize` es igual a `wc -c` del archivo local.
 - **Contenido:** SOLO un bloque ```json con esta forma:
   ```json
   {
