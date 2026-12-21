@@ -53,23 +53,26 @@ test('editor: con mucho texto, el cuadro y la vista previa se ven completos, sin
   }
 })
 
-test('proyección: nada se desplaza dentro de la pantalla, ni con textos largos', async ({ page }) => {
-  const largo = 'una explicación bastante larga que ocupa varias líneas en la tarjeta proyectada en la sala'
-  const casos: [string, string?][] = [
-    [nombres],
-    [preguntas],
-    [Array.from({ length: 12 }, (_, i) => `concepto ${i + 1} = ${largo} ${i + 1}`).join('\n'), 'Parejas'],
-    [Array.from({ length: 10 }, (_, i) => `concepto ${i + 1} | ${largo} ${i + 1}`).join('\n'), 'Términos pareados'],
-    [Array.from({ length: 12 }, (_, i) => `Paso ${i + 1}: ${largo}`).join('\n'), 'Ordenar'],
-    [`Grupo uno: ${Array.from({ length: 8 }, (_, i) => `elemento largo ${i}`).join(', ')}\nGrupo dos: ${Array.from({ length: 8 }, (_, i) => `otro elemento ${i}`).join(', ')}`, 'Clasificar'],
-    [`concepto = ${largo} ${largo}`, 'Tarjetas'],
-    [`La [primera] parte de ${largo}, y la [segunda] parte de ${largo}, y la [tercera] de ${largo}.`, 'Completar'],
-    [Array.from({ length: 27 }, (_, i) => `${'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'[i]}: ${largo} = palabra`).join('\n'), 'Rosco de letras'],
-    [`Respuesta larga\n${Array.from({ length: 8 }, (_, i) => `Pista ${i + 1}: ${largo}`).join('\n')}`, '¿Quién soy'],
-    [Array.from({ length: 15 }, (_, i) => `palabralarga${'abcdefghijklmno'[i]}`).join('\n'), 'Sopa de letras'],
-    [Array.from({ length: 12 }, (_, i) => `palabra${'abcdefghijkl'[i]} = ${largo}`).join('\n'), 'Crucigrama'],
-  ]
-  for (const [texto, tipo] of casos) {
+const largo = 'una explicación bastante larga que ocupa varias líneas en la tarjeta proyectada en la sala'
+// [nombre de la prueba, texto, tipo que se elige]; sin tipo, el que sugiere el lector.
+// Una prueba por actividad: todas juntas no alcanzan a terminar en el tiempo de una prueba.
+const casos: [string, string, string?][] = [
+  ['Ruleta', nombres],
+  ['Selección múltiple', preguntas],
+  ['Parejas', Array.from({ length: 12 }, (_, i) => `concepto ${i + 1} = ${largo} ${i + 1}`).join('\n'), 'Parejas'],
+  ['Términos pareados', Array.from({ length: 10 }, (_, i) => `concepto ${i + 1} | ${largo} ${i + 1}`).join('\n'), 'Términos pareados'],
+  ['Ordenar', Array.from({ length: 12 }, (_, i) => `Paso ${i + 1}: ${largo}`).join('\n'), 'Ordenar'],
+  ['Clasificar', `Grupo uno: ${Array.from({ length: 8 }, (_, i) => `elemento largo ${i}`).join(', ')}\nGrupo dos: ${Array.from({ length: 8 }, (_, i) => `otro elemento ${i}`).join(', ')}`, 'Clasificar'],
+  ['Tarjetas', `concepto = ${largo} ${largo}`, 'Tarjetas'],
+  ['Completar', `La [primera] parte de ${largo}, y la [segunda] parte de ${largo}, y la [tercera] de ${largo}.`, 'Completar'],
+  ['Rosco de letras', Array.from({ length: 27 }, (_, i) => `${'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'[i]}: ${largo} = palabra`).join('\n'), 'Rosco de letras'],
+  ['¿Quién soy?', `Respuesta larga\n${Array.from({ length: 8 }, (_, i) => `Pista ${i + 1}: ${largo}`).join('\n')}`, '¿Quién soy'],
+  ['Sopa de letras', Array.from({ length: 15 }, (_, i) => `palabralarga${'abcdefghijklmno'[i]}`).join('\n'), 'Sopa de letras'],
+  ['Crucigrama', Array.from({ length: 12 }, (_, i) => `palabra${'abcdefghijkl'[i]} = ${largo}`).join('\n'), 'Crucigrama'],
+]
+
+for (const [nombre, texto, tipo] of casos) {
+  test(`proyección de ${nombre}: nada se desplaza dentro de la pantalla, ni con textos largos`, async ({ page }) => {
     await pegar(page, texto, tipo)
     await page.getByRole('button', { name: 'Proyectar' }).click()
     await expect(page.locator('.proyeccion')).toBeVisible()
@@ -80,8 +83,7 @@ test('proyección: nada se desplaza dentro de la pantalla, ni con textos largos'
     if (tipo === 'Sopa de letras') await page.keyboard.press('Space')
     if (tipo === 'Crucigrama') await page.keyboard.press('Space')
     await page.waitForTimeout(400)
-    expect(await cuadrosConBarra(page), `${tipo ?? 'texto'}`).toEqual([])
-    expect(await textosCortados(page), `${tipo ?? 'texto'}`).toEqual([])
-    await page.keyboard.press('Escape')
-  }
-})
+    expect(await cuadrosConBarra(page), nombre).toEqual([])
+    expect(await textosCortados(page), nombre).toEqual([])
+  })
+}
